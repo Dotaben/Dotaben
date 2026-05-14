@@ -1,34 +1,49 @@
 /**
- * ArtifactViewer component for manuscript analysis.
- * Ensures accessibility with ARIA labels on icon-only buttons.
+ * ArtifactViewer Vanilla JS Implementation
+ * Initializes controls for any artifact viewer on the page.
  */
-export const ArtifactViewer = ({ artifactSrc, title }) => {
-  return (
-    <div className="artifact-viewer">
-      <img src={artifactSrc} alt={title} style={{ maxWidth: '100%' }} />
-      <div className="artifact-controls">
-        <button
-          className="artifact-button"
-          aria-label="Translate manuscript"
-          title="Translate"
-        >
-          <span aria-hidden="true">文</span>
-        </button>
-        <button
-          className="artifact-button"
-          aria-label="Toggle Focus Mode"
-          title="Focus Mode"
-        >
-          <span aria-hidden="true">🔍</span>
-        </button>
-        <button
-          className="artifact-button"
-          aria-label="Cite this artifact"
-          title="Cite"
-        >
-          <span aria-hidden="true">📜</span>
-        </button>
-      </div>
-    </div>
-  );
-};
+document.addEventListener('DOMContentLoaded', () => {
+  const viewers = document.querySelectorAll('.artifact-viewer');
+
+  viewers.forEach(viewer => {
+    const controls = viewer.querySelectorAll('.artifact-button');
+    const artifactElement = viewer.querySelector('img') || viewer.querySelector('.artifact-placeholder') || viewer.firstElementChild;
+
+    controls.forEach(button => {
+      button.addEventListener('click', () => {
+        const action = button.getAttribute('aria-label');
+        if (action === 'Toggle Focus Mode') {
+          viewer.classList.toggle('focus-mode');
+          if (viewer.classList.contains('focus-mode')) {
+             viewer.style.position = 'fixed';
+             viewer.style.top = '0';
+             viewer.style.left = '0';
+             viewer.style.width = '100vw';
+             viewer.style.height = '100vh';
+             viewer.style.zIndex = '1000';
+             viewer.style.backgroundColor = 'rgba(0,0,0,0.9)';
+             viewer.style.display = 'flex';
+             viewer.style.flexDirection = 'column';
+             viewer.style.alignItems = 'center';
+             viewer.style.justifyContent = 'center';
+             if (artifactElement) {
+                artifactElement.style.maxHeight = '90vh';
+                artifactElement.style.maxWidth = '90vw';
+             }
+          } else {
+             viewer.style = '';
+             if (artifactElement) {
+                artifactElement.style = '';
+             }
+          }
+        } else if (action === 'Translate manuscript') {
+          alert('Translation feature coming soon: Connecting to Scriptorium API...');
+        } else if (action === 'Cite this artifact') {
+          const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
+          navigator.clipboard.writeText(citation);
+          alert('Citation copied to clipboard!');
+        }
+      });
+    });
+  });
+});

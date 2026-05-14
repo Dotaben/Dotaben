@@ -1,13 +1,17 @@
 /**
- * Minimalist reading progress bar.
+ * ProgressBar Vanilla JS Implementation
+ * Tracks scroll progress and updates the progress bar fill.
  */
-export const ProgressBar = ({ progress }) => {
-  return (
-    <div className="progress-bar-container" role="progressbar" aria-valuenow={progress} aria-valuemin="0" aria-valuemax="100">
-      <div
-        className="progress-bar-fill"
-        style={{ width: `${progress}%` }}
-      ></div>
-    </div>
-  );
-};
+document.addEventListener('DOMContentLoaded', () => {
+  const progressBarFill = document.querySelector('.progress-bar-fill');
+  if (!progressBarFill) return;
+
+  const updateProgressBar = () => {
+    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    progressBarFill.style.width = scrolled + "%";
+  };
+
+  window.onscroll = updateProgressBar;
+});

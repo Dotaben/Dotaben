@@ -5,8 +5,8 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'Georgia', serif;
-  --font-serif-am: 'Abyssinica SIL', serif;
+  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
   --max-reading-width: 65ch;
@@ -36,4 +36,14 @@ body {
 [lang="am"] {
   font-family: var(--font-serif-am);
   line-height: 1.6;
+}
+
+/* Ensure headings use serif */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif-en);
+  color: var(--accent-primary);
+}
+
+h1[lang="am"], h2[lang="am"] {
+  font-family: var(--font-serif-am);
 }
