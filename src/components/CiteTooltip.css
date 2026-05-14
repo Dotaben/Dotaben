@@ -1,0 +1,31 @@
+/* CiteTooltip component styles */
+.cite-tooltip-container {
+  display: inline-block;
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted var(--accent-primary);
+}
+
+.cite-tooltip-text {
+  visibility: hidden;
+  width: 200px;
+  background-color: var(--color-inked-charcoal);
+  color: var(--color-parchment);
+  text-align: center;
+  border-radius: 4px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -100px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font-size: 0.8rem;
+  font-family: sans-serif;
+}
+
+.cite-tooltip-container:hover .cite-tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}

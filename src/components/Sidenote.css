@@ -1,0 +1,21 @@
+/* Sidenote component styles */
+.sidenote {
+  position: absolute;
+  right: -280px;
+  width: 240px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--accent-primary);
+  border-left: 2px solid var(--accent-primary);
+  padding-left: 1rem;
+  font-style: italic;
+}
+
+@media (max-width: 1200px) {
+  .sidenote {
+    position: static;
+    float: right;
+    width: 40%;
+    margin: 1rem 0 1rem 1rem;
+  }
+}

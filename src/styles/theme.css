@@ -1,0 +1,39 @@
+:root {
+  /* The Palette */
+  --color-parchment: #F9F7F2;
+  --color-inked-charcoal: #2D2D2D;
+  --color-oxblood: #8B0000;
+
+  /* Typography */
+  --font-serif-en: 'Georgia', serif;
+  --font-serif-am: 'Abyssinica SIL', serif;
+
+  --line-height-standard: 1.6;
+  --max-reading-width: 65ch;
+
+  /* Theme mapping */
+  --bg-primary: var(--color-parchment);
+  --text-primary: var(--color-inked-charcoal);
+  --accent-primary: var(--color-oxblood);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-serif-en);
+  line-height: var(--line-height-standard);
+  margin: 0;
+  padding: 0;
+}
+
+.scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+}
+
+[lang="am"] {
+  font-family: var(--font-serif-am);
+  line-height: 1.6;
+}
