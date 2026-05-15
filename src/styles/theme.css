@@ -38,6 +38,21 @@ body {
   line-height: 1.6;
 }
 
+.drop-cap {
+  float: left;
+  font-size: 4rem;
+  line-height: 0.8;
+  padding-top: 4px;
+  padding-right: 8px;
+  padding-left: 3px;
+  color: var(--accent-primary);
+  font-family: var(--font-serif-en);
+}
+
+[lang="am"] .drop-cap {
+  font-family: var(--font-serif-am);
+}
+
 /* Ensure headings use serif */
 h1, h2, h3, h4 {
   font-family: var(--font-serif-en);
@@ -46,4 +61,102 @@ h1, h2, h3, h4 {
 
 h1[lang="am"], h2[lang="am"] {
   font-family: var(--font-serif-am);
+}
+
+/* Hero Section Styles */
+.hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.hero h1 {
+  color: var(--color-oxblood);
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero .subtitle {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--color-inked-charcoal);
+  opacity: 0.9;
+}
+
+.hero .date {
+  font-variant: all-small-caps;
+  letter-spacing: 0.1em;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+/* Metadata Styles */
+.metadata {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.metadata div {
+  flex: 1;
+}
+
+.metadata-label {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  display: block;
+  color: var(--color-oxblood);
+}
+
+/* Parched Border Effect */
+.parched-border {
+  border: 15px solid transparent;
+  padding: 15px;
+  border-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0H100V100H0V0Z' fill='%23F9F7F2'/%3E%3Cpath d='M5 5L10 2L15 6L25 3L35 7L45 4L55 8L65 5L75 9L85 6L95 10V90L85 94L75 91L65 95L55 92L45 96L35 93L25 97L15 94L10 98L5 95V5Z' stroke='%238B0000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 30 stretch;
+  filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));
+}
+
+/* Focus Mode Utility */
+body.focus-mode-active .scriptorium-container > *:not(article),
+body.focus-mode-active .sidenote,
+body.focus-mode-active nav,
+body.focus-mode-active footer {
+  display: none !important;
+}
+
+body.focus-mode-active .scriptorium-article {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+body.focus-mode-active .scriptorium-container {
+  max-width: 100%;
+}
+
+/* Bilingual/Interlinear Layout */
+.interlinear-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 1.5rem 0;
+  border-left: 3px solid var(--color-oxblood);
+  padding-left: 1rem;
+}
+
+.interlinear-segment {
+  flex: 1;
+  min-width: 300px;
+}
+
+.interlinear-label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--color-oxblood);
+  margin-bottom: 0.5rem;
+  font-weight: bold;
 }

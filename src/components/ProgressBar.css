@@ -8,6 +8,10 @@
   z-index: 1001;
 }
 
+body.focus-mode-active .progress-bar-container {
+  display: block !important;
+}
+
 .progress-bar-fill {
   height: 100%;
   width: 0%;
