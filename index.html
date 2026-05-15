@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="src/components/DropCap.css">
     <link rel="stylesheet" href="src/components/ProgressBar.css">
     <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/components/FocusMode.css">
     <style>
         .manuscript-list {
             list-style: none;
@@ -15,23 +16,32 @@
             margin-top: 2rem;
         }
         .manuscript-item {
-            border-bottom: 1px solid rgba(139, 0, 0, 0.2);
-            padding: 1rem 0;
+            border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+            padding: 1.5rem 0;
         }
         .manuscript-item a {
             color: var(--color-oxblood);
             text-decoration: none;
-            font-size: 1.2rem;
+            font-size: 1.4rem;
+            font-family: 'EB Garamond', serif;
             font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
         }
         .manuscript-item a:hover {
             text-decoration: underline;
         }
-        .subtitle {
-            font-style: italic;
+        .manuscript-meta {
+            font-size: 0.9rem;
             color: var(--color-inked-charcoal);
             opacity: 0.8;
-            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+        .scriptorium-intro {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            max-width: 65ch;
         }
     </style>
 </head>
@@ -41,47 +51,54 @@
     </div>
 
     <div class="scriptorium-container">
-        <header>
-            <h1 style="color: var(--color-oxblood); text-align: center; font-size: 3rem; margin-bottom: 0.5rem;">Digital Scriptorium</h1>
-            <p class="subtitle" style="text-align: center;">Bridging ancient manuscripts and modern digital accessibility.</p>
+        <header class="hero">
+            <h1>Digital Scriptorium</h1>
+            <p class="subtitle">Bridging ancient manuscripts and modern digital accessibility.</p>
+            <div class="date">ESTABLISHED MMXXIV</div>
         </header>
 
         <main>
-            <section>
+            <section class="scriptorium-intro">
                 <p>
-                    <span class="drop-cap">W</span>elcome to the <strong>Digital Scriptorium</strong>, a UX framework tailored for long-form articles, historical defenses, and manuscript analysis. Our mission is to provide an authoritative, academic reading experience inspired by ancient liturgical traditions.
+                    <span class="drop-cap">W</span>elcome to the <strong>Digital Scriptorium</strong>, a scholarly haven tailored for long-form defenses, historical exegesis, and manuscript analysis. Our mission is to provide an authoritative reading experience inspired by the aesthetic of medieval scriptoria while leveraging modern web accessibility.
                 </p>
                 <p>
-                    Here you will find scholarly exegesis and textual analysis presented with "Apologetic" standards: marginalia for references, bilingual integrity for Amharic and English scripts, and a focus on deep-dive reading.
+                    Each article here follows "Apologetic" design standards: marginalia for citations, bilingual integrity for Amharic scripts, and a "Focus Mode" designed for deep contemplation.
                 </p>
             </section>
 
             <section>
-                <h2 style="border-bottom: 2px solid var(--color-oxblood); padding-bottom: 0.5rem;">Available Manuscripts</h2>
+                <h2 style="border-bottom: 2px solid var(--color-oxblood); padding-bottom: 0.5rem; margin-bottom: 1.5rem;">Available Manuscripts</h2>
                 <ul class="manuscript-list">
                     <li class="manuscript-item">
                         <a href="src/articles/2peter1-1.html">
-                            <span lang="en">The Deity of Christ in 2 Peter 1:1</span> /
-                            <span lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል?</span>
+                            <span lang="en">The Deity of Christ in 2 Peter 1:1</span>
                         </a>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">A comprehensive analysis of the Granville Sharp Rule, historical witnesses, and responses to common objections regarding the deity of Jesus Christ.</p>
+                        <div class="manuscript-meta">
+                            <span lang="am" style="display: block; font-size: 1.1rem; margin-bottom: 0.5rem;">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል?</span>
+                            A comprehensive analysis of the Granville Sharp Rule, historical witnesses, and responses to common objections regarding the deity of Jesus Christ.
+                        </div>
                     </li>
                     <li class="manuscript-item">
                         <a href="src/articles/1timothy3-16.html">
-                            <span lang="en">God Manifest in the Flesh? (1 Timothy 3:16)</span> /
-                            <span lang="am">1 ጢሞቴዎስ 3:16 በመጀመሪያው ቅጂ ምን ይላል?</span>
+                            <span lang="en">God Manifest in the Flesh? (1 Timothy 3:16)</span>
                         </a>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">An exploration of the textual variants in 1 Timothy 3:16, focusing on the debate between "God" and "He who" was manifested in the flesh.</p>
+                        <div class="manuscript-meta">
+                            <span lang="am" style="display: block; font-size: 1.1rem; margin-bottom: 0.5rem;">1 ጢሞቴዎስ 3:16 በመጀመሪያው ቅጂ ምን ይላል?</span>
+                            An exploration of the textual variants in 1 Timothy 3:16, focusing on the debate between "God" and "He who" was manifested in the flesh.
+                        </div>
                     </li>
                 </ul>
             </section>
         </main>
 
-        <footer style="margin-top: 4rem; text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1rem;">
-            <em>Created for the "Bible ReAnimated" and "Pray The SCRIPTURE With Us" digital initiatives.</em>
+        <footer style="margin-top: 6rem; text-align: center; font-size: 0.9rem; border-top: 1px solid rgba(139, 0, 0, 0.1); padding-top: 2rem; color: var(--color-inked-charcoal); opacity: 0.7;">
+            <p><em>Created for the "Bible ReAnimated" and "Pray The SCRIPTURE With Us" digital initiatives.</em></p>
+            <p style="margin-top: 1rem; font-variant: small-caps;">Non Nobis Domine</p>
         </footer>
     </div>
 
     <script src="src/components/ProgressBar.js"></script>
+    <script src="src/components/FocusMode.js"></script>
 </body>
 </html>
