@@ -1,49 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Serif+Ethiopic:wght@100..900&display=swap');
+
 :root {
-  /* The Palette */
-  --color-parchment: #F9F7F2;
-  --color-inked-charcoal: #2D2D2D;
-  --color-oxblood: #8B0000;
+    /* Color Palette */
+    --bg-paper: #F9F7F2;      /* Parchment */
+    --text-ink: #2D2D2D;      /* Charcoal */
+    --accent-rubric: #8B0000; /* Oxblood Red */
 
-  /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
-  --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
+    /* Typography */
+    --font-heading: 'EB Garamond', serif;
+    --font-body: 'Lora', serif;
+    --font-amharic: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
-  --line-height-standard: 1.6;
-  --max-reading-width: 65ch;
-
-  /* Theme mapping */
-  --bg-primary: var(--color-parchment);
-  --text-primary: var(--color-inked-charcoal);
-  --accent-primary: var(--color-oxblood);
+    /* Layout */
+    --max-reading-width: 65ch;
+    --side-gutter: 250px;
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  font-family: var(--font-serif-en);
-  line-height: var(--line-height-standard);
-  margin: 0;
-  padding: 0;
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease;
 }
 
-.scriptorium-container {
-  max-width: var(--max-reading-width);
-  margin: 0 auto;
-  padding: 2rem;
-  position: relative;
+/* Global Amharic styling */
+[lang="am"],
+h1[lang="am"],
+h2[lang="am"],
+h3[lang="am"],
+h4[lang="am"] {
+    font-family: var(--font-amharic) !important;
+    line-height: 1.6 !important;
 }
 
-[lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
-}
-
-/* Ensure headings use serif */
+/* Typography Scale */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif-en);
-  color: var(--accent-primary);
+    font-family: var(--font-heading);
+    color: var(--accent-rubric);
+    font-weight: 600;
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.8rem; margin-top: 2rem; border-bottom: 1px solid rgba(139, 0, 0, 0.2); }
+
+/* Layout Containers */
+.scriptorium-article {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr var(--side-gutter);
+    gap: 3rem;
+}
+
+/* Focus Mode Overrides */
+body.focus-mode-active .scriptorium-article {
+    display: block;
+    max-width: var(--max-reading-width);
+    margin: 0 auto;
+}
+
+body.focus-mode-active nav,
+body.focus-mode-active footer,
+body.focus-mode-active .marginalia-gutter,
+body.focus-mode-active aside {
+    display: none !important;
+}
+
+/* Interlinear Layouts */
+.interlinear-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    align-items: baseline;
+}
+
+.interlinear-segment {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Hero Section */
+.article-hero {
+    margin-bottom: 3rem;
+    border-bottom: 2px solid var(--accent-rubric);
+    padding-bottom: 1rem;
+}
+
+.article-hero h1 {
+    margin: 0;
+    text-transform: none;
+}
+
+.article-hero .subtitle {
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--text-ink);
+    margin-top: 0.5rem;
+    display: block;
+}
+
+.article-hero .date {
+    font-variant: small-caps;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* Metadata */
+.article-metadata {
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+    color: #555;
+    display: flex;
+    gap: 2rem;
+    border-bottom: 1px double #ccc;
+    padding-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .scriptorium-article {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    .marginalia-gutter {
+        display: none;
+    }
 }
