@@ -1,0 +1,29 @@
+.focus-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--bg-paper);
+  border: 2px solid var(--accent-rubric);
+  color: var(--accent-rubric);
+  cursor: pointer;
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+}
+
+.focus-mode-toggle:hover {
+  background: var(--accent-rubric);
+  color: var(--bg-paper);
+}
+
+.focus-mode-toggle:focus {
+  outline: 3px solid var(--accent-rubric);
+  outline-offset: 4px;
+}
