@@ -36,9 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 artifactElement.style = '';
              }
           }
-        } else if (action === 'Translate manuscript') {
+        } else if (action === 'Translate manuscript' || action === 'Translate') {
           alert('Translation feature coming soon: Connecting to Scriptorium API...');
-        } else if (action === 'Cite this artifact') {
+        } else if (action === 'Cite this artifact' || action === 'Cite') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
           navigator.clipboard.writeText(citation);
           alert('Citation copied to clipboard!');
