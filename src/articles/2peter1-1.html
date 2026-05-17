@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="../components/Sidenote.css">
     <link rel="stylesheet" href="../components/DropCap.css">
     <link rel="stylesheet" href="../components/CiteTooltip.css">
+    <link rel="stylesheet" href="../components/Interlinear.css">
+    <link rel="stylesheet" href="../components/FocusMode.css">
     <link rel="stylesheet" href="../components/ProgressBar.css">
     <link rel="stylesheet" href="../components/ArtifactViewer.css">
     <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -23,10 +25,20 @@
         </nav>
 
         <article class="scriptorium-article">
-            <header>
+            <header class="article-hero">
                 <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="subtitle"><em>A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</em></p>
+                <p class="article-date" style="font-variant: small-caps; margin-top: 0.5rem; opacity: 0.8;">October 24, 2023</p>
             </header>
+
+            <section class="metadata" style="margin-bottom: 2rem; padding: 1rem; border: 1px solid rgba(139, 0, 0, 0.1); background: rgba(139, 0, 0, 0.02); font-size: 0.9rem;">
+                <div style="margin-bottom: 0.5rem;">
+                    <strong>Estimated Reading Time:</strong> 12 minutes
+                </div>
+                <div>
+                    <strong>Scriptural References:</strong> 2 Peter 1:1, Titus 2:13, Romans 9:5, John 1:1
+                </div>
+            </section>
 
             <section>
                 <h2 lang="am">መግቢያ</h2>
@@ -49,7 +61,30 @@
             <section>
                 <h2 lang="am">የግሪኩ ጽሑፍና ትርጓሜ</h2>
                 <p lang="am">ቁልፉ ሐረግ የሚከተለው ነው፦</p>
-                <p style="font-size: 1.2rem; text-align: center;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
+
+                <div class="interlinear-row">
+                    <div class="interlinear-segment">
+                        <span class="primary">τοῦ θεοῦ</span>
+                        <span class="secondary">of the God</span>
+                    </div>
+                    <div class="interlinear-segment">
+                        <span class="primary">ἡμῶν</span>
+                        <span class="secondary">of us</span>
+                    </div>
+                    <div class="interlinear-segment">
+                        <span class="primary">καὶ</span>
+                        <span class="secondary">and</span>
+                    </div>
+                    <div class="interlinear-segment">
+                        <span class="primary">σωτῆρος</span>
+                        <span class="secondary">Savior</span>
+                    </div>
+                    <div class="interlinear-segment">
+                        <span class="primary">Ἰηሶῦ Χριστοῦ</span>
+                        <span class="secondary">Jesus Christ</span>
+                    </div>
+                </div>
+
                 <p>በፊደል ትርጉም (Transliterated)፦<br>
                 <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
                 <p lang="am">ቃል በቃል ሲተረጎም፦<br>
@@ -60,7 +95,9 @@
             <section>
                 <h2 lang="am">የግራንቪል ሻርፕ ሕግ (Granville Sharp Rule)</h2>
                 <p lang="am">
-                    <span class="cite-tooltip-container">
+                    <span class="cite-tooltip-container"
+                          data-mla="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. 1798."
+                          data-chicago="Sharp, Granville. 1798. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. London: Vernor and Hood.">
                         <strong>የግራንቪል ሻርፕ ሕግ:</strong>
                         <span class="cite-tooltip-text">Sharp, G. (1798). Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament.</span>
                     </span>
@@ -111,6 +148,7 @@
 
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
+    <script src="../components/FocusMode.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
 </body>
 </html>

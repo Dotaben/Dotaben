@@ -35,7 +35,7 @@ body {
 
 [lang="am"] {
   font-family: var(--font-serif-am);
-  line-height: 1.6;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
@@ -44,6 +44,6 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
 }
