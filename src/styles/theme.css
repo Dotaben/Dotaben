@@ -5,7 +5,8 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-header: 'EB Garamond', 'Georgia', serif;
+  --font-body: 'Lora', 'Charter', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -20,7 +21,7 @@
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-serif-en);
+  font-family: var(--font-body);
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
@@ -40,10 +41,80 @@ body {
 
 /* Ensure headings use serif */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif-en);
+  font-family: var(--font-header);
   color: var(--accent-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section Styles */
+.hero {
+  text-align: center;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+  padding-bottom: 2rem;
+}
+
+.hero h1 {
+  color: var(--color-oxblood);
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero .subtitle {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--color-inked-charcoal);
+  opacity: 0.9;
+  margin-top: 0;
+}
+
+.hero .date {
+  font-variant: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--color-inked-charcoal);
+  opacity: 0.7;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Interlinear / Bilingual Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  border-left: 3px solid var(--color-oxblood);
+  background: rgba(139, 0, 0, 0.02);
+}
+
+.interlinear-segment {
+  display: block;
+}
+
+.interlinear-segment[lang="am"] {
+  font-size: 1.1rem;
+  color: var(--color-inked-charcoal);
+}
+
+.interlinear-segment:not([lang]) {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+@media (min-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .interlinear-row.side-by-side .interlinear-segment {
+    flex: 1;
+  }
 }
