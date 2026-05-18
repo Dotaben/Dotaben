@@ -1,0 +1,41 @@
+.focus-mode-active .scriptorium-container {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote,
+.focus-mode-active .manuscript-list,
+.focus-mode-active header:not(.hero) {
+  display: none !important;
+}
+
+.focus-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--color-parchment);
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.focus-mode-toggle:hover {
+  background: var(--color-oxblood);
+  color: white;
+}
+
+.focus-mode-toggle svg {
+  width: 20px;
+  height: 20px;
+}
