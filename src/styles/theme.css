@@ -6,6 +6,7 @@
 
   /* Typography */
   --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-body: 'Lora', 'Charter', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -20,7 +21,7 @@
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-serif-en);
+  font-family: var(--font-body);
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
@@ -46,4 +47,38 @@ h1, h2, h3, h4 {
 
 h1[lang="am"], h2[lang="am"] {
   font-family: var(--font-serif-am);
+}
+
+/* Focus Mode */
+body.focus-mode-active nav,
+body.focus-mode-active footer,
+body.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+body.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+}
+
+/* Interlinear Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+  gap: 2rem;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }

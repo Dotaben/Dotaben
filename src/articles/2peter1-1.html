@@ -23,14 +23,21 @@
         </nav>
 
         <article class="scriptorium-article">
-            <header>
-                <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+            <header class="hero">
+                <h1 lang="am" style="color: var(--color-oxblood); margin-bottom: 0.5rem;">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
+                <p class="subtitle" style="font-style: italic; margin-bottom: 0.5rem;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="date" style="font-variant: all-small-caps; letter-spacing: 1px;">October 2023</p>
             </header>
+
+            <section class="metadata" style="margin-bottom: 2rem; padding: 1rem; border-left: 3px solid var(--color-oxblood); background: rgba(139, 0, 0, 0.02);">
+                <p><strong>Estimated Reading Time:</strong> 12 minutes</p>
+                <p><strong>Scriptural References:</strong> 2 Peter 1:1, Titus 2:13, John 1:1, John 20:28</p>
+                <button id="copy-citation-btn" class="artifact-button" style="margin-top: 1rem;" data-mla="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. 1798." data-chicago="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. London: Vernor and Hood, 1798.">📜 Copy Citation</button>
+            </section>
 
             <section>
                 <h2 lang="am">መግቢያ</h2>
-                <p lang="am">
+                <p lang="am" class="defense">
                     <span class="drop-cap">ሁ</span>ለተኛው የጴጥሮስ መልእክት 1:1 ስለ ክርስቶስ አምላክነት (Deity of Christ) ከሚናገሩ የአዲስ ኪዳን ክፍሎች መካከል አንዱና እጅግ ግልጽ የሆነው ነው። ዋነኛው ጥያቄ የሚከተለው ነው፦
                 </p>
                 <p lang="am">2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ ይጠራዋልን?</p>
@@ -49,18 +56,25 @@
             <section>
                 <h2 lang="am">የግሪኩ ጽሑፍና ትርጓሜ</h2>
                 <p lang="am">ቁልፉ ሐረግ የሚከተለው ነው፦</p>
-                <p style="font-size: 1.2rem; text-align: center;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
-                <p>በፊደል ትርጉም (Transliterated)፦<br>
-                <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
-                <p lang="am">ቃል በቃል ሲተረጎም፦<br>
-                “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
-                <aside class="sidenote">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
+
+                <div class="interlinear-row side-by-side">
+                    <div class="interlinear-segment">
+                        <p style="font-size: 1.2rem;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
+                        <p><em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
+                    </div>
+                    <div class="interlinear-segment">
+                        <p lang="am" style="font-size: 1.2rem;"><strong>የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ</strong></p>
+                        <p>“Of our God and Savior Jesus Christ”</p>
+                    </div>
+                </div>
+
+                <aside class="sidenote" tabindex="0">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
             </section>
 
             <section>
                 <h2 lang="am">የግራንቪል ሻርፕ ሕግ (Granville Sharp Rule)</h2>
                 <p lang="am">
-                    <span class="cite-tooltip-container">
+                    <span class="cite-tooltip-container" data-mla="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. 1798." data-chicago="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. London: Vernor and Hood, 1798.">
                         <strong>የግራንቪል ሻርፕ ሕግ:</strong>
                         <span class="cite-tooltip-text">Sharp, G. (1798). Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament.</span>
                     </span>
@@ -112,5 +126,6 @@
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/FocusMode.js"></script>
 </body>
 </html>
