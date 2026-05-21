@@ -5,7 +5,8 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-heading: 'EB Garamond', 'Georgia', serif;
+  --font-serif-body: 'Lora', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -20,7 +21,7 @@
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-serif-en);
+  font-family: var(--font-serif-body);
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
@@ -40,10 +41,51 @@ body {
 
 /* Ensure headings use serif */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif-en);
+  font-family: var(--font-serif-heading);
   color: var(--accent-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Interlinear Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
+}
+
+/* Small Caps for dates */
+.date-small-caps {
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+}
+
+.subtitle {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.scriptorium-hero {
+  text-align: center;
+  margin-bottom: 3rem;
 }

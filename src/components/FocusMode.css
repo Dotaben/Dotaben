@@ -1,0 +1,41 @@
+/* Focus Mode styles */
+.focus-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-oxblood);
+  color: white;
+  border: none;
+  cursor: pointer;
+  z-index: 1002;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.focus-mode-toggle:hover {
+  transform: scale(1.1);
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote,
+.focus-mode-active header:not(.scriptorium-article header) {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.focus-mode-active .scriptorium-article {
+  margin: 0 auto;
+}
