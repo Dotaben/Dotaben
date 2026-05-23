@@ -44,6 +44,57 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+.subtitle {
+  font-style: italic;
+  color: var(--color-inked-charcoal);
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+.metadata-section {
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.metadata-item {
+  margin-bottom: 0.5rem;
+}
+
+.metadata-label {
+  font-weight: bold;
+  color: var(--color-oxblood);
+}
+
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment[lang="am"] {
+  border-left: 2px solid var(--color-oxblood);
+  padding-left: 1rem;
 }
