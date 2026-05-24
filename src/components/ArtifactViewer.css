@@ -1,11 +1,16 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
   background: white;
-  padding: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  padding: 2rem;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
   position: relative;
   transition: all 0.3s ease;
+
+  /* Parched Border Effect */
+  border: 16px solid transparent;
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M10,10 L50,10 L50,50 L10,50 Z' fill='none' stroke='%238B0000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M8,12 Q10,8 14,10 T22,12 T30,8 T38,12 T46,10 T52,14 L50,48 Q48,52 44,50 T36,48 T28,52 T20,48 T12,50 T8,46 Z' fill='none' stroke='%238B0000' stroke-width='1'/%3E%3C/svg%3E");
+  border-image-slice: 20;
+  border-image-repeat: round;
 }
 
 .artifact-controls {

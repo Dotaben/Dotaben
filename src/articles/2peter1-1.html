@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../components/CiteTooltip.css">
     <link rel="stylesheet" href="../components/ProgressBar.css">
     <link rel="stylesheet" href="../components/ArtifactViewer.css">
+    <link rel="stylesheet" href="../components/FocusMode.css">
     <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -25,8 +26,19 @@
         <article class="scriptorium-article">
             <header>
                 <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="subtitle">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="date-small-caps">October 24, 2023</p>
             </header>
+
+            <section class="metadata article-metadata">
+                <p><strong>Estimated Reading Time:</strong> 12 minutes</p>
+                <p><strong>Scriptural References:</strong> 2 Peter 1:1, Titus 2:13, Romans 9:5, John 1:1</p>
+                <button id="copy-citation-btn" class="artifact-button"
+                    data-mla="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. 1798."
+                    data-chicago="Sharp, Granville. 1798. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament.">
+                    Copy Citation
+                </button>
+            </section>
 
             <section>
                 <h2 lang="am">መግቢያ</h2>
@@ -49,11 +61,18 @@
             <section>
                 <h2 lang="am">የግሪኩ ጽሑፍና ትርጓሜ</h2>
                 <p lang="am">ቁልፉ ሐረግ የሚከተለው ነው፦</p>
-                <p style="font-size: 1.2rem; text-align: center;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
-                <p>በፊደል ትርጉም (Transliterated)፦<br>
-                <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
-                <p lang="am">ቃል በቃል ሲተረጎም፦<br>
-                “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
+
+                <div class="interlinear-row side-by-side">
+                    <div class="interlinear-segment">
+                        <p style="font-size: 1.2rem;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
+                        <p><em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
+                    </div>
+                    <div class="interlinear-segment" lang="am">
+                        <p style="font-size: 1.2rem;"><strong>“የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</strong></p>
+                        <p>(ቃል በቃል ሲተረጎም)</p>
+                    </div>
+                </div>
+
                 <aside class="sidenote">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
             </section>
 
@@ -112,5 +131,8 @@
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/FocusMode.js"></script>
+    <script src="../components/CiteTool.js"></script>
+    <script src="../components/Sidenote.js"></script>
 </body>
 </html>

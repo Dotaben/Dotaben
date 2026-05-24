@@ -44,6 +44,66 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section Utilities */
+.subtitle {
+  font-style: italic;
+  color: var(--text-primary);
+  opacity: 0.8;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+/* Focus Mode */
+.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote {
+  display: none;
+}
+
+.focus-mode-active .scriptorium-article {
+  margin: 0 auto;
+}
+
+/* Interlinear/Bilingual Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+}
+
+.interlinear-segment {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 1200px) {
+  .interlinear-row.side-by-side {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .interlinear-row.side-by-side .interlinear-segment {
+    flex: 1;
+    margin-bottom: 0;
+  }
+}
+
+/* Metadata Section */
+.article-metadata {
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+  border-left: 3px solid var(--color-oxblood);
+  padding-left: 1rem;
 }
