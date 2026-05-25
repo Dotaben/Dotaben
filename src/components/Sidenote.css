@@ -1,4 +1,9 @@
 /* Sidenote component styles */
+.sidenote:focus {
+  outline: 2px solid var(--color-oxblood);
+  outline-offset: 4px;
+}
+
 .sidenote {
   position: absolute;
   right: -280px;

@@ -1,0 +1,54 @@
+/* CiteTool component styles */
+.article-metadata {
+    margin: 2rem 0;
+    padding: 1rem;
+    border-top: 1px solid rgba(139, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metadata-item {
+    margin-bottom: 0.5rem;
+}
+
+.metadata-label {
+    font-weight: bold;
+    color: var(--color-oxblood);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+#copy-citation-btn {
+    background-color: var(--color-oxblood);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-family: var(--font-serif-en);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#copy-citation-btn:hover {
+    background-color: var(--color-inked-charcoal);
+}
+
+.scriptural-references ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.scriptural-references li {
+    background: rgba(139, 0, 0, 0.05);
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+}
