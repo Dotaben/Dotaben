@@ -4,4 +4,8 @@
  */
 document.addEventListener('DOMContentLoaded', () => {
     // Sidenote alignment logic could go here if mobile responsiveness requires it
+    const sidenotes = document.querySelectorAll('.sidenote');
+    sidenotes.forEach(note => {
+        note.setAttribute('tabindex', '0');
+    });
 });

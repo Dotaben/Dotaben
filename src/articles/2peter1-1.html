@@ -25,8 +25,25 @@
         <article class="scriptorium-article">
             <header>
                 <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="subtitle">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="date-small-caps">October 2023</p>
             </header>
+
+            <section class="article-metadata">
+                <h3>Article Metadata</h3>
+                <p><strong>Estimated Reading Time:</strong> 12 minutes</p>
+                <p><strong>Scriptural References:</strong></p>
+                <ul>
+                    <li>2 Peter 1:1</li>
+                    <li>Titus 2:13</li>
+                    <li>John 1:1</li>
+                </ul>
+                <button id="copy-citation-btn"
+                        data-mla="Digital Scriptorium. 'The Deity of Christ in 2 Peter 1:1.' 2023."
+                        data-chicago="Digital Scriptorium. 'The Deity of Christ in 2 Peter 1:1.' Digital Scriptorium, 2023.">
+                    Copy Citation
+                </button>
+            </section>
 
             <section>
                 <h2 lang="am">መግቢያ</h2>
@@ -49,11 +66,22 @@
             <section>
                 <h2 lang="am">የግሪኩ ጽሑፍና ትርጓሜ</h2>
                 <p lang="am">ቁልፉ ሐረግ የሚከተለው ነው፦</p>
-                <p style="font-size: 1.2rem; text-align: center;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
-                <p>በፊደል ትርጉም (Transliterated)፦<br>
-                <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
-                <p lang="am">ቃል በቃል ሲተረጎም፦<br>
-                “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
+
+                <div class="interlinear-row">
+                    <div class="interlinear-segment">
+                        <span class="label">Greek (Original)</span>
+                        <p style="font-size: 1.2rem;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
+                    </div>
+                    <div class="interlinear-segment">
+                        <span class="label">Transliteration</span>
+                        <p><em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
+                    </div>
+                    <div class="interlinear-segment" lang="am">
+                        <span class="label">Amharic (Literal)</span>
+                        <p>“የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
+                    </div>
+                </div>
+
                 <aside class="sidenote">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
             </section>
 
@@ -82,6 +110,18 @@
             <section>
                 <h2 lang="am">የታሪክ ምስክሮች (Historical Witnesses)</h2>
                 <p lang="am">ጥንታውያን የቤተክርስቲያን አባቶች ይህን ጥቅስ እንዴት ተረዱት? የግሪክ ቋንቋ ተናጋሪ የነበሩት ቀደምት ክርስቲያኖች ጥቅሱን የተረዱት ኢየሱስን “አምላክ” እንደሚያደርገው ነው።</p>
+
+                <div class="artifact-viewer" data-citation="Peshitta Manuscript Fragment">
+                    <div class="artifact-placeholder" style="background: #e0ddd5; height: 150px; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc;">
+                        [Peshitta Manuscript Fragment Placeholder]
+                    </div>
+                    <div class="artifact-controls">
+                        <button class="artifact-button" aria-label="Translate manuscript" title="Translate">文</button>
+                        <button class="artifact-button" aria-label="Toggle Focus Mode" title="Focus Mode">🔍</button>
+                        <button class="artifact-button" aria-label="Cite this artifact" title="Cite">📜</button>
+                    </div>
+                </div>
+
                 <ul lang="am">
                     <li><strong>ኢራኒየስ (Irenaeus):</strong> በ2ኛው ክፍለ ዘመን የነበረው አባት ክርስቶስን “አምላካችንና መድኃኒታችን” ብሎ ሲጠራ የጴጥሮስን ቋንቋ ይጠቀም ነበር።</li>
                     <li><strong>የሲሪሊክ ትርጉሞች:</strong> ጥንታውያን የሶርያ ትርጉሞች (Peshitta) ጥቅሱን ሲተረጉሙ አንድ አካልን በሚያመለክት መልኩ ነው።</li>
@@ -112,5 +152,8 @@
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/Sidenote.js"></script>
+    <script src="../components/CiteTool.js"></script>
+    <script src="../components/FocusMode.js"></script>
 </body>
 </html>
