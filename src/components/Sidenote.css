@@ -1,7 +1,7 @@
 /* Sidenote component styles */
 .sidenote {
   position: absolute;
-  right: -280px;
+  left: calc(100% + 40px); /* Position in the right gutter */
   width: 240px;
   font-size: 0.9rem;
   line-height: 1.4;
@@ -9,6 +9,12 @@
   border-left: 2px solid var(--accent-primary);
   padding-left: 1rem;
   font-style: italic;
+  outline: none;
+}
+
+.sidenote:focus {
+  background: rgba(139, 0, 0, 0.05);
+  border-left-width: 4px;
 }
 
 @media (max-width: 1200px) {
