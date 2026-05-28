@@ -41,7 +41,12 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (action === 'Cite this artifact') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
           navigator.clipboard.writeText(citation);
-          alert('Citation copied to clipboard!');
+
+          // Visual feedback
+          button.classList.add('feedback');
+          setTimeout(() => {
+            button.classList.remove('feedback');
+          }, 2000);
         }
       });
     });

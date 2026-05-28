@@ -1,0 +1,41 @@
+/* Focus Mode Styles */
+.focus-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--color-parchment);
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.focus-mode-toggle:hover {
+  transform: scale(1.1);
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: 65ch !important;
+  margin: 0 auto !important;
+  padding-top: 5rem;
+}
+
+/* Ensure progress bar stays visible */
+.focus-mode-active .progress-bar-container {
+  display: block !important;
+}
