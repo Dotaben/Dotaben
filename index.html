@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="src/styles/theme.css">
     <link rel="stylesheet" href="src/components/DropCap.css">
     <link rel="stylesheet" href="src/components/ProgressBar.css">
-    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/components/FocusMode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
     <style>
         .manuscript-list {
             list-style: none;
@@ -41,9 +42,10 @@
     </div>
 
     <div class="scriptorium-container">
-        <header>
-            <h1 style="color: var(--color-oxblood); text-align: center; font-size: 3rem; margin-bottom: 0.5rem;">Digital Scriptorium</h1>
-            <p class="subtitle" style="text-align: center;">Bridging ancient manuscripts and modern digital accessibility.</p>
+        <header style="text-align: center; margin-bottom: 3rem;">
+            <h1 style="font-size: 3.5rem; margin-bottom: 0;">Digital Scriptorium</h1>
+            <span class="subtitle">Bridging ancient manuscripts and modern digital accessibility.</span>
+            <span class="date-small-caps" style="margin-top: 1rem; display: block;">Anno Domini MMXXIV</span>
         </header>
 
         <main>
@@ -76,5 +78,6 @@
     </div>
 
     <script src="src/components/ProgressBar.js"></script>
+    <script src="src/components/FocusMode.js"></script>
 </body>
 </html>

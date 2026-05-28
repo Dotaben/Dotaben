@@ -1,11 +1,12 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
-  background: white;
+  border: 20px solid transparent;
   padding: 1rem;
+  background: white;
   box-shadow: 0 4px 6px rgba(0,0,0,0.05);
   position: relative;
   transition: all 0.3s ease;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0 0 L100 0 L100 100 L0 100 Z' fill='none' stroke='%238B0000' stroke-width='2' stroke-dasharray='5 2 3 4'/%3E%3C/svg%3E") 20 stretch;
 }
 
 .artifact-controls {
@@ -23,11 +24,28 @@
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  position: relative;
 }
 
 .artifact-button:hover {
   background: var(--color-oxblood);
   color: white;
+}
+
+.artifact-button.feedback::after {
+  content: ' ✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-parchment);
+  color: var(--color-oxblood);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
 }
 
 .focus-mode .artifact-button {
