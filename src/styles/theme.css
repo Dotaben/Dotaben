@@ -24,6 +24,7 @@ body {
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s ease;
 }
 
 .scriptorium-container {
@@ -34,7 +35,7 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
+  font-family: var(--font-serif-am) !important;
   line-height: 1.6;
 }
 
@@ -44,6 +45,102 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section */
+.subtitle {
+  font-style: italic;
+  color: var(--color-inked-charcoal);
+  opacity: 0.8;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.date-small-caps {
+  font-variant: all-small-caps;
+  letter-spacing: 0.1rem;
+  font-size: 0.9rem;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Article Metadata */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(139, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+  font-size: 0.9rem;
+}
+
+.article-metadata h3 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+.metadata-item {
+  margin-bottom: 0.5rem;
+}
+
+/* Citation Tool */
+#copy-citation-btn {
+  background: var(--color-oxblood);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-family: var(--font-serif-en);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#copy-citation-btn:hover {
+  background: #660000;
+}
+
+/* Interlinear Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+  gap: 2rem;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* Focus Mode */
+body.focus-mode-active {
+  background-color: var(--color-parchment);
+}
+
+body.focus-mode-active .scriptorium-container {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+body.focus-mode-active nav,
+body.focus-mode-active footer,
+body.focus-mode-active .sidenote,
+body.focus-mode-active .progress-bar-container,
+body.focus-mode-active .artifact-controls {
+  display: none !important;
 }
