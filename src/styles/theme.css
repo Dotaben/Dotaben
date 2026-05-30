@@ -24,6 +24,7 @@ body {
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s ease;
 }
 
 .scriptorium-container {
@@ -42,8 +43,96 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-serif-en);
   color: var(--accent-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+/* Amharic Header Overrides */
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section */
+.subtitle {
+  font-style: italic;
+  color: var(--text-primary);
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+/* Article Metadata */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.metadata-item strong {
+  color: var(--accent-primary);
+}
+
+/* Interlinear / Bilingual Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+/* Focus Mode */
+body.focus-mode-active {
+  background-color: var(--bg-primary);
+}
+
+body.focus-mode-active nav,
+body.focus-mode-active footer,
+body.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+body.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+}
+
+/* Citation Button */
+#copy-citation-btn {
+  background: var(--bg-primary);
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  transition: all 0.2s;
+  margin-top: 2rem;
+  display: inline-block;
+}
+
+#copy-citation-btn:hover {
+  background: var(--accent-primary);
+  color: white;
 }

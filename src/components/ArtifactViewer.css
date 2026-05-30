@@ -1,11 +1,15 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
-  background: white;
+  border: 10px solid transparent;
   padding: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  background: white;
   position: relative;
   transition: all 0.3s ease;
+
+  /* "Parched" border effect using SVG */
+  border-image-source: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0H100V100H0V0Z' fill='white'/%3E%3Cpath d='M5 5H95V95H5V5Z' fill='%23F9F7F2'/%3E%3Cpath d='M0 10V0H10M90 0H100V10M100 90V100H90M10 100H0V90' stroke='%238B0000' stroke-width='2'/%3E%3Cpath d='M20 0L25 5L30 0M70 0L75 5L80 0M100 20L95 25L100 30M100 70L95 75L100 80M80 100L75 95L70 100M30 100L25 95L20 100M0 80L5 75L0 70M0 30L5 25L0 20' stroke='%238B0000' stroke-width='1'/%3E%3C/svg%3E");
+  border-image-slice: 20;
+  border-image-repeat: stretch;
 }
 
 .artifact-controls {
@@ -23,6 +27,11 @@
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .artifact-button:hover {
@@ -33,4 +42,19 @@
 .focus-mode .artifact-button {
   background: white;
   color: black;
+}
+
+.artifact-placeholder {
+    width: 100%;
+    background: #e0ddd5;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--color-oxblood);
+}
+
+.artifact-viewer.focus-mode {
+    border-image: none;
+    border: none;
 }
