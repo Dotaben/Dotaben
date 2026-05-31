@@ -24,6 +24,7 @@ body {
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s ease;
 }
 
 .scriptorium-container {
@@ -33,17 +34,95 @@ body {
   position: relative;
 }
 
+/* Amharic global overrides */
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
-/* Ensure headings use serif */
+/* Ensure headings use serif and rubric red */
 h1, h2, h3, h4 {
   font-family: var(--font-serif-en);
   color: var(--accent-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section Styles */
+.hero-section {
+  text-align: center;
+  margin-bottom: 3rem;
+  border-bottom: 1px double var(--color-oxblood);
+  padding-bottom: 2rem;
+}
+
+.hero-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  opacity: 0.8;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--color-oxblood);
+}
+
+/* Metadata Styles */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border: 1px solid rgba(139, 0, 0, 0.1);
+  background: rgba(139, 0, 0, 0.02);
+  font-size: 0.9rem;
+}
+
+.article-metadata h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metadata-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.scriptural-references {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0 0;
+}
+
+.scriptural-references li {
+  display: inline-block;
+  margin-right: 0.5rem;
+  font-weight: bold;
+}
+
+/* General Link Styling */
+a {
+  color: var(--color-oxblood);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  opacity: 0.8;
 }

@@ -1,0 +1,34 @@
+/**
+ * CiteTool.css
+ * Styling for the citation button and feedback.
+ */
+
+#copy-citation-btn {
+    background-color: var(--color-parchment);
+    color: var(--color-oxblood);
+    border: 1px solid var(--color-oxblood);
+    padding: 0.6rem 1.2rem;
+    font-family: var(--font-serif-en);
+    font-variant: small-caps;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+#copy-citation-btn:hover {
+    background-color: var(--color-oxblood);
+    color: white;
+}
+
+#copy-citation-btn.copied {
+    border-color: #28a745;
+    color: #28a745;
+}
+
+#copy-citation-btn.copied:hover {
+    background-color: transparent;
+}
