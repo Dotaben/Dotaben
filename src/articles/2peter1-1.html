@@ -10,7 +10,9 @@
     <link rel="stylesheet" href="../components/CiteTooltip.css">
     <link rel="stylesheet" href="../components/ProgressBar.css">
     <link rel="stylesheet" href="../components/ArtifactViewer.css">
-    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../components/FocusMode.css">
+    <link rel="stylesheet" href="../components/CiteTool.css">
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="progress-bar-container">
@@ -23,26 +25,43 @@
         </nav>
 
         <article class="scriptorium-article">
-            <header>
-                <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+            <header class="hero-section">
+                <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል?</h1>
+                <span class="subtitle">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</span>
+                <span class="date-small-caps">November MMXXIV</span>
             </header>
 
-            <section>
+            <section class="article-metadata">
+                <div class="metadata-grid">
+                    <div>
+                        <h3>Estimated Reading Time</h3>
+                        <p>12 Minutes</p>
+                    </div>
+                    <div>
+                        <h3>Scriptural References</h3>
+                        <ul class="scriptural-references">
+                            <li>2 Peter 1:1</li>
+                            <li>Titus 2:13</li>
+                            <li>John 1:1</li>
+                        </ul>
+                    </div>
+                </div>
+                <button id="copy-citation-btn"
+                        data-mla="Sharp, Granville. 'Remarks on the Uses of the Definitive Article.' 1798."
+                        data-chicago="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. London: 1798.">
+                    Copy Citation
+                </button>
+            </section>
+
+            <section class="defense">
                 <h2 lang="am">መግቢያ</h2>
                 <p lang="am">
-                    <span class="drop-cap">ሁ</span>ለተኛው የጴጥሮስ መልእክት 1:1 ስለ ክርስቶስ አምላክነት (Deity of Christ) ከሚናገሩ የአዲስ ኪዳን ክፍሎች መካከል አንዱና እጅግ ግልጽ የሆነው ነው። ዋነኛው ጥያቄ የሚከተለው ነው፦
+                    <span class="drop-cap">ሁ</span>ለተኛው የጴጥሮስ መልእክት 1:1 ስለ ክርስቶስ አምላክነት (Deity of Christ) ከሚናገሩ የአዲስ ኪዳን ክፍሎች መካከል አንዱና እጅግ ግልጽ የሆነው ነው። ዋነኛው ጥያቄ የሚከተለው ነው፦ 2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ ይጠራዋልን?
                 </p>
-                <p lang="am">2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ ይጠራዋልን?</p>
                 <p lang="am">ጥቅሱ በብዙ ዘመናዊ ትርጉሞች ላይ እንዲህ ይነበባል፦</p>
                 <blockquote>
                     <p lang="am">“በአምላካችንና በመድኃኒታችን በኢየሱስ ክርስቶስ ጽድቅ ከእኛ ጋር እኩል የሆነ የክብር እምነትን ላገኙት፤” (አዲሱ መደበኛ ትርጉም)</p>
                 </blockquote>
-                <p lang="am">እዚህ ላይ የሚነሳው ክርክር የሚከተለው ነው፦</p>
-                <ul lang="am">
-                    <li>“አምላክ” የሚለው አብን፣ “መድኃኒት” የሚለው ደግሞ ኢየሱስን ለየብቻ ያመለክታሉ?</li>
-                    <li>ወይስ ሁለቱም የማዕረግ ስሞች — “አምላክ” እና “መድኃኒት” — ኢየሱስ ክርስቶስን ራሱን ያመለክታሉ?</li>
-                </ul>
                 <p lang="am">ከግሪክ ሰዋስው፣ ከታሪካዊ ትርጓሜ እና ከተሐድሶ (Reformed) ሥነ-መለኮት አንጻር ሲታይ፣ ማስረጃው 2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ እንደሚጠራው በጽኑ ይደግፋል።</p>
             </section>
 
@@ -52,8 +71,6 @@
                 <p style="font-size: 1.2rem; text-align: center;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
                 <p>በፊደል ትርጉም (Transliterated)፦<br>
                 <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
-                <p lang="am">ቃል በቃል ሲተረጎም፦<br>
-                “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
                 <aside class="sidenote">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
             </section>
 
@@ -67,8 +84,8 @@
                     የኮይኔ ግሪክ ሰዋስው መመሪያ ሲሆን እንዲህ ይላል፦ ሁለት ነጠላ መጠሪያ ስሞች (titles) በአንድ የሙያ ዘርፍ (case) ሆነው “ካይ” (እና) በሚል ቃል ሲገናኙ፣ እንዲሁም መስተአምሩ (article) ከመጀመሪያው ስም በፊት ብቻ ሲመጣ፣ ሁለቱም ስሞች የሚያመለክቱት አንድን ግለሰብ ብቻ ነው።
                 </p>
                 <div class="artifact-viewer" data-citation="Sharp, G. (1798) - Page 1 reference">
-                    <div class="artifact-placeholder" style="background: #e0ddd5; height: 100px; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc;">
-                        [Manuscript Fragment Placeholder]
+                    <div class="artifact-placeholder" style="background: #e0ddd5; height: 150px; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-style: italic; color: var(--color-oxblood);">[Historical Manuscript Scan: Sharp's 1798 Dissertation]</span>
                     </div>
                     <div class="artifact-controls">
                         <button class="artifact-button" aria-label="Translate manuscript" title="Translate">文</button>
@@ -104,7 +121,7 @@
             </section>
         </article>
 
-        <footer style="margin-top: 4rem; text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1rem;">
+        <footer>
             <em>Created for the "Bible ReAnimated" and "Pray The SCRIPTURE With Us" digital initiatives.</em>
         </footer>
     </div>
@@ -112,5 +129,8 @@
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/Sidenote.js"></script>
+    <script src="../components/FocusMode.js"></script>
+    <script src="../components/CiteTool.js"></script>
 </body>
 </html>
