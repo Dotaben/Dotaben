@@ -10,7 +10,8 @@
     <link rel="stylesheet" href="../components/CiteTooltip.css">
     <link rel="stylesheet" href="../components/ProgressBar.css">
     <link rel="stylesheet" href="../components/ArtifactViewer.css">
-    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../components/FocusMode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="progress-bar-container">
@@ -23,16 +24,23 @@
         </nav>
 
         <article class="scriptorium-article">
-            <header>
-                <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+            <header style="text-align: center; margin-bottom: 2rem;">
+                <h1 lang="am" style="margin-bottom: 0.5rem;">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
+                <span class="subtitle">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</span>
+                <div class="date-small-caps" style="margin-top: 1rem;">October 24, 2023</div>
             </header>
 
-            <section>
-                <h2 lang="am">መግቢያ</h2>
-                <p lang="am">
-                    <span class="drop-cap">ሁ</span>ለተኛው የጴጥሮስ መልእክት 1:1 ስለ ክርስቶስ አምላክነት (Deity of Christ) ከሚናገሩ የአዲስ ኪዳን ክፍሎች መካከል አንዱና እጅግ ግልጽ የሆነው ነው። ዋነኛው ጥያቄ የሚከተለው ነው፦
-                </p>
+            <div class="article-metadata">
+                <div><strong>Estimated Reading Time:</strong> 12 minutes</div>
+                <div style="margin-top: 0.5rem;"><strong>Scriptural References:</strong> 2 Peter 1:1, Titus 2:13, John 1:1, John 20:28</div>
+            </div>
+
+            <div class="the-defense">
+                <section>
+                    <h2 lang="am">መግቢያ</h2>
+                    <p lang="am">
+                        <span class="drop-cap">ሁ</span>ለተኛው የጴጥሮስ መልእክት 1:1 ስለ ክርስቶስ አምላክነት (Deity of Christ) ከሚናገሩ የአዲስ ኪዳን ክፍሎች መካከል አንዱና እጅግ ግልጽ የሆነው ነው። ዋነኛው ጥያቄ የሚከተለው ነው፦
+                    </p>
                 <p lang="am">2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ ይጠራዋልን?</p>
                 <p lang="am">ጥቅሱ በብዙ ዘመናዊ ትርጉሞች ላይ እንዲህ ይነበባል፦</p>
                 <blockquote>
@@ -46,16 +54,31 @@
                 <p lang="am">ከግሪክ ሰዋስው፣ ከታሪካዊ ትርጓሜ እና ከተሐድሶ (Reformed) ሥነ-መለኮት አንጻር ሲታይ፣ ማስረጃው 2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ እንደሚጠራው በጽኑ ይደግፋል።</p>
             </section>
 
-            <section>
-                <h2 lang="am">የግሪኩ ጽሑፍና ትርጓሜ</h2>
-                <p lang="am">ቁልፉ ሐረግ የሚከተለው ነው፦</p>
-                <p style="font-size: 1.2rem; text-align: center;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
-                <p>በፊደል ትርጉም (Transliterated)፦<br>
-                <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
-                <p lang="am">ቃል በቃል ሲተረጎም፦<br>
-                “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
-                <aside class="sidenote">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
-            </section>
+                <section>
+                    <h2 lang="am">የግሪኩ ጽሑፍና ትርጓሜ</h2>
+                    <p lang="am">ቁልፉ ሐረግ የሚከተለው ነው፦</p>
+
+                    <div class="interlinear-row side-by-side">
+                        <div class="interlinear-segment">
+                            <span class="primary">τοῦ θεοῦ ἡμῶν</span>
+                            <span class="secondary">of our God</span>
+                        </div>
+                        <div class="interlinear-segment">
+                            <span class="primary">καὶ σωτῆρος</span>
+                            <span class="secondary">and Savior</span>
+                        </div>
+                        <div class="interlinear-segment">
+                            <span class="primary">Ἰηሶῦ Χριστοῦ</span>
+                            <span class="secondary">Jesus Christ</span>
+                        </div>
+                    </div>
+
+                    <p>በፊደል ትርጉም (Transliterated)፦<br>
+                    <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
+                    <p lang="am">ቃል በቃል ሲተረጎም፦<br>
+                    “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
+                    <aside class="sidenote">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
+                </section>
 
             <section>
                 <h2 lang="am">የግራንቪል ሻርፕ ሕግ (Granville Sharp Rule)</h2>
@@ -97,12 +120,22 @@
                 </ol>
             </section>
 
-            <section>
-                <h2 lang="am">ማጠቃለያ</h2>
-                <p lang="am">የሰዋስው፣ የአውድ፣ የታሪክ እና የሥነ-መለኮት ማስረጃዎች 2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ እንደሚጠራው በጽኑ ያረጋግጣሉ።</p>
-                <p lang="am" style="font-weight: bold; font-size: 1.1rem; color: var(--color-oxblood);">ኢየሱስ ክርስቶስ “አምላካችንም” “መድኃኒታችንም” ነው በሚል ነው።</p>
-            </section>
+                <section>
+                    <h2 lang="am">ማጠቃለያ</h2>
+                    <p lang="am">የሰዋስው፣ የአውድ፣ የታሪክ እና የሥነ-መለኮት ማስረጃዎች 2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ እንደሚጠራው በጽኑ ያረጋግጣሉ።</p>
+                    <p lang="am" style="font-weight: bold; font-size: 1.1rem; color: var(--color-oxblood);">ኢየሱስ ክርስቶስ “አምላካችንም” “መድኃኒታችንም” ነው በሚል ነው።</p>
+                </section>
+            </div>
         </article>
+
+        <div class="citation-tool" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(139, 0, 0, 0.1);">
+            <h3>Cite this Defense</h3>
+            <button id="copy-citation-btn"
+                data-mla="Doe, John. 'The Deity of Christ in 2 Peter 1:1.' Digital Scriptorium, 2023."
+                data-chicago="Doe, John. 'The Deity of Christ in 2 Peter 1:1.' Digital Scriptorium (2023).">
+                Copy Citation
+            </button>
+        </div>
 
         <footer style="margin-top: 4rem; text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1rem;">
             <em>Created for the "Bible ReAnimated" and "Pray The SCRIPTURE With Us" digital initiatives.</em>
@@ -112,5 +145,8 @@
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/FocusMode.js"></script>
+    <script src="../components/CiteTool.js"></script>
+    <script src="../components/Sidenote.js"></script>
 </body>
 </html>

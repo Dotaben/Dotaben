@@ -34,8 +34,8 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
@@ -44,6 +44,93 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+.subtitle {
+  font-style: italic;
+  color: var(--color-inked-charcoal);
+  opacity: 0.8;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+.article-metadata {
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(139, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+  font-size: 0.9rem;
+}
+
+#copy-citation-btn {
+  background: var(--color-parchment);
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  margin-top: 1rem;
+  transition: all 0.2s;
+}
+
+#copy-citation-btn:hover {
+  background: var(--color-oxblood);
+  color: white;
+}
+
+/* Focus Mode */
+body.focus-mode-active nav,
+body.focus-mode-active footer,
+body.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+body.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+/* Interlinear Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: rgba(139, 0, 0, 0.03);
+  border-left: 3px solid var(--color-oxblood);
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.interlinear-segment {
+  display: flex;
+  flex-direction: column;
+}
+
+.interlinear-segment .primary {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.interlinear-segment .secondary {
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-inked-charcoal);
+  opacity: 0.8;
 }
