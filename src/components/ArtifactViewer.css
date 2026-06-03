@@ -6,6 +6,32 @@
   box-shadow: 0 4px 6px rgba(0,0,0,0.05);
   position: relative;
   transition: all 0.3s ease;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0,0 L100,0 L100,100 L0,100 Z' fill='none' stroke='%238B0000' stroke-width='2' stroke-dasharray='5,3'/%3E%3C/svg%3E") 30 stretch;
+}
+
+/* Focused State for Artifacts */
+.artifact-viewer.focus-mode-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 4000;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.artifact-viewer.focus-mode-overlay .artifact-placeholder,
+.artifact-viewer.focus-mode-overlay img {
+  max-height: 85vh;
+  max-width: 90vw;
+  object-fit: contain;
 }
 
 .artifact-controls {
@@ -23,6 +49,7 @@
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  min-width: 45px;
 }
 
 .artifact-button:hover {
@@ -30,7 +57,30 @@
   color: white;
 }
 
-.focus-mode .artifact-button {
+.focus-mode-overlay .artifact-button {
   background: white;
   color: black;
+  border-color: white;
+}
+
+/* Interlinear / Bilingual Layouts */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }

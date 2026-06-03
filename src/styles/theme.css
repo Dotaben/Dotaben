@@ -24,6 +24,7 @@ body {
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s ease;
 }
 
 .scriptorium-container {
@@ -34,8 +35,8 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
@@ -44,6 +45,75 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section Styles */
+.subtitle {
+  font-style: italic;
+  color: var(--text-primary);
+  opacity: 0.9;
+  margin-top: 0.5rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* Metadata Section */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  font-size: 0.9rem;
+}
+
+.article-metadata ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.article-metadata li {
+  display: inline;
+  margin-right: 1.5rem;
+}
+
+/* Focus Mode */
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .hero-section,
+.focus-mode-active .article-metadata,
+.focus-mode-active .citation-section,
+.focus-mode-active .sidenote {
+  display: none;
+}
+
+.focus-mode-active .the-defense {
+  margin: 4rem auto;
+  max-width: var(--max-reading-width);
+}
+
+/* Citation Tool Styles */
+#copy-citation-btn {
+  background: var(--color-oxblood);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  transition: opacity 0.2s;
+}
+
+#copy-citation-btn:hover {
+  opacity: 0.9;
 }
