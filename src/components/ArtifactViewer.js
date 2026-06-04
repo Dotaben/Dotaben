@@ -37,7 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
              }
           }
         } else if (action === 'Translate manuscript') {
-          alert('Translation feature coming soon: Connecting to Scriptorium API...');
+          const interlinearRows = document.querySelectorAll('.interlinear-row');
+          interlinearRows.forEach(row => {
+            row.classList.toggle('side-by-side');
+          });
         } else if (action === 'Cite this artifact') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
           navigator.clipboard.writeText(citation);
