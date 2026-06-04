@@ -5,7 +5,7 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-en: 'EB Garamond', 'Lora', 'Charter', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -34,7 +34,7 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
+  font-family: var(--font-serif-am) !important;
   line-height: 1.6;
 }
 
@@ -42,8 +42,47 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-serif-en);
   color: var(--accent-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section Styles */
+.subtitle {
+  font-style: italic;
+  color: var(--text-primary);
+  opacity: 0.8;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+/* Interlinear / Bilingual Layouts */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+  gap: 2rem;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 }
