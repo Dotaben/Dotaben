@@ -37,11 +37,24 @@ document.addEventListener('DOMContentLoaded', () => {
              }
           }
         } else if (action === 'Translate manuscript') {
-          alert('Translation feature coming soon: Connecting to Scriptorium API...');
+          const interlinearRows = document.querySelectorAll('.interlinear-row');
+          interlinearRows.forEach(row => row.classList.toggle('side-by-side'));
+
+          // Visual feedback
+          const originalText = button.innerHTML;
+          button.innerHTML = '✓';
+          setTimeout(() => {
+            button.innerHTML = originalText;
+          }, 2000);
         } else if (action === 'Cite this artifact') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
-          navigator.clipboard.writeText(citation);
-          alert('Citation copied to clipboard!');
+          navigator.clipboard.writeText(citation).then(() => {
+            const originalText = button.innerHTML;
+            button.innerHTML = '✓';
+            setTimeout(() => {
+              button.innerHTML = originalText;
+            }, 2000);
+          });
         }
       });
     });

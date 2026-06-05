@@ -34,7 +34,7 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
+  font-family: var(--font-serif-am) !important;
   line-height: 1.6;
 }
 
@@ -42,8 +42,130 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-serif-en);
   color: var(--accent-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section */
+.subtitle {
+  font-style: italic;
+  color: var(--color-inked-charcoal);
+  opacity: 0.8;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  font-size: 0.9rem;
+  color: var(--color-inked-charcoal);
+  opacity: 0.7;
+}
+
+/* Article Metadata */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+  font-size: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#copy-citation-btn {
+  background: none;
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  transition: all 0.2s;
+}
+
+#copy-citation-btn:hover {
+  background: var(--color-oxblood);
+  color: white;
+}
+
+/* Focus Mode */
+.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote,
+.focus-mode-active .article-metadata {
+  display: none;
+}
+
+.focus-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--color-parchment);
+  border: 1px solid var(--color-oxblood);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 2000;
+  font-size: 1.5rem;
+}
+
+/* The Defense */
+.the-defense {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+}
+
+.the-defense p:first-of-type .drop-cap {
+  float: left;
+  font-size: 4rem;
+  line-height: 1;
+  padding-right: 0.5rem;
+  color: var(--color-oxblood);
+  font-family: var(--font-serif-en);
+}
+
+/* Interlinear Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  margin: 1.5rem 0;
+  gap: 0.5rem;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }
