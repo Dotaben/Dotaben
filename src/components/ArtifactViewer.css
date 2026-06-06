@@ -1,36 +1,72 @@
+/* ArtifactViewer component styles */
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
-  background: white;
-  padding: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+  background: var(--bg-primary);
+  /* The "Parched" border effect using a data-URI SVG for irregular edges */
+  border: 15px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M5,5 C20,2 40,8 60,5 S80,2 95,5 L93,30 C96,50 94,70 95,95 C80,92 60,98 40,95 S20,98 5,95 C2,70 8,50 5,30 Z' fill='none' stroke='%238B0000' stroke-width='2'/%3E%3C/svg%3E") 15 stretch;
   position: relative;
   transition: all 0.3s ease;
 }
 
+.artifact-viewer:hover {
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.artifact-placeholder {
+  width: 100%;
+  height: 300px;
+  background-color: #e0ddd5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: italic;
+  color: var(--text-primary);
+}
+
 .artifact-controls {
+  margin-top: 1rem;
   display: flex;
   gap: 1rem;
-  margin-top: 1rem;
   justify-content: center;
 }
 
 .artifact-button {
-  background: var(--color-parchment);
-  border: 1px solid var(--color-oxblood);
-  color: var(--color-oxblood);
-  padding: 0.5rem 1rem;
+  background: white;
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+  width: 40px;
+  height: 40px;
   cursor: pointer;
-  font-family: var(--font-serif-en);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 1.2rem;
   transition: all 0.2s;
 }
 
 .artifact-button:hover {
-  background: var(--color-oxblood);
+  background: var(--accent-primary);
   color: white;
 }
 
-.focus-mode .artifact-button {
-  background: white;
-  color: black;
+.artifact-button.active {
+  background: var(--accent-primary);
+  color: white;
+}
+
+/* Focus Mode for the Viewer specifically */
+.artifact-viewer.focus-mode-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 4000;
+    background: var(--bg-primary);
+    margin: 0;
+    padding: 2rem;
+    box-sizing: border-box;
 }
