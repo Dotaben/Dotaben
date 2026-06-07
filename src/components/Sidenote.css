@@ -9,6 +9,12 @@
   border-left: 2px solid var(--accent-primary);
   padding-left: 1rem;
   font-style: italic;
+  outline: none;
+}
+
+.sidenote:focus {
+  border-left: 3px solid var(--color-oxblood);
+  background: rgba(139, 0, 0, 0.05);
 }
 
 @media (max-width: 1200px) {
