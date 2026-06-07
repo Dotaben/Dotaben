@@ -7,7 +7,7 @@
   padding-right: 8px;
   padding-left: 3px;
   color: var(--accent-primary);
-  font-family: var(--font-serif-en);
+  font-family: var(--font-heading);
 }
 
 [lang="am"] .drop-cap {
