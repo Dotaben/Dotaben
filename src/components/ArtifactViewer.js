@@ -12,36 +12,34 @@ document.addEventListener('DOMContentLoaded', () => {
     controls.forEach(button => {
       button.addEventListener('click', () => {
         const action = button.getAttribute('aria-label');
+
         if (action === 'Toggle Focus Mode') {
-          viewer.classList.toggle('focus-mode');
-          if (viewer.classList.contains('focus-mode')) {
-             viewer.style.position = 'fixed';
-             viewer.style.top = '0';
-             viewer.style.left = '0';
-             viewer.style.width = '100vw';
-             viewer.style.height = '100vh';
-             viewer.style.zIndex = '1000';
-             viewer.style.backgroundColor = 'rgba(0,0,0,0.9)';
-             viewer.style.display = 'flex';
-             viewer.style.flexDirection = 'column';
-             viewer.style.alignItems = 'center';
-             viewer.style.justifyContent = 'center';
-             if (artifactElement) {
-                artifactElement.style.maxHeight = '90vh';
-                artifactElement.style.maxWidth = '90vw';
-             }
-          } else {
-             viewer.style = '';
-             if (artifactElement) {
-                artifactElement.style = '';
-             }
-          }
+          viewer.classList.toggle('focus-mode-overlay');
+          // Feedback for button
+          const originalContent = button.innerHTML;
+          button.innerHTML = '✓';
+          setTimeout(() => { button.innerHTML = originalContent; }, 2000);
+
         } else if (action === 'Translate manuscript') {
-          alert('Translation feature coming soon: Connecting to Scriptorium API...');
+          // Toggle side-by-side layout for all interlinear rows in the document
+          const interlinearRows = document.querySelectorAll('.interlinear-row');
+          interlinearRows.forEach(row => {
+            row.classList.toggle('side-by-side');
+          });
+
+          // Feedback for button
+          const originalContent = button.innerHTML;
+          button.innerHTML = '✓';
+          setTimeout(() => { button.innerHTML = originalContent; }, 2000);
+
         } else if (action === 'Cite this artifact') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
-          navigator.clipboard.writeText(citation);
-          alert('Citation copied to clipboard!');
+          navigator.clipboard.writeText(citation).then(() => {
+            // Feedback for button
+            const originalContent = button.innerHTML;
+            button.innerHTML = '✓';
+            setTimeout(() => { button.innerHTML = originalContent; }, 2000);
+          });
         }
       });
     });

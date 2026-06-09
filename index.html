@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="src/styles/theme.css">
     <link rel="stylesheet" href="src/components/DropCap.css">
     <link rel="stylesheet" href="src/components/ProgressBar.css">
-    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
     <style>
         .manuscript-list {
             list-style: none;
@@ -27,12 +27,6 @@
         .manuscript-item a:hover {
             text-decoration: underline;
         }
-        .subtitle {
-            font-style: italic;
-            color: var(--color-inked-charcoal);
-            opacity: 0.8;
-            margin-bottom: 2rem;
-        }
     </style>
 </head>
 <body>
@@ -41,12 +35,13 @@
     </div>
 
     <div class="scriptorium-container">
-        <header>
-            <h1 style="color: var(--color-oxblood); text-align: center; font-size: 3rem; margin-bottom: 0.5rem;">Digital Scriptorium</h1>
+        <header class="article-header">
+            <h1 style="text-align: center; font-size: 3rem;">Digital Scriptorium</h1>
             <p class="subtitle" style="text-align: center;">Bridging ancient manuscripts and modern digital accessibility.</p>
+            <p class="date-small-caps" style="text-align: center;">Est. 2023</p>
         </header>
 
-        <main>
+        <main class="the-defense">
             <section>
                 <p>
                     <span class="drop-cap">W</span>elcome to the <strong>Digital Scriptorium</strong>, a UX framework tailored for long-form articles, historical defenses, and manuscript analysis. Our mission is to provide an authoritative, academic reading experience inspired by ancient liturgical traditions.
@@ -76,5 +71,6 @@
     </div>
 
     <script src="src/components/ProgressBar.js"></script>
+    <script src="src/components/FocusMode.js"></script>
 </body>
 </html>
