@@ -9,6 +9,14 @@
   border-left: 2px solid var(--accent-primary);
   padding-left: 1rem;
   font-style: italic;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.sidenote:focus {
+  background: rgba(139, 0, 0, 0.05);
+  border-left-width: 4px;
+  box-shadow: -2px 0 5px rgba(139, 0, 0, 0.1);
 }
 
 @media (max-width: 1200px) {
