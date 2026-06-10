@@ -2,10 +2,16 @@
   margin: 2rem 0;
   border: 1px solid rgba(0,0,0,0.1);
   background: white;
-  padding: 1rem;
+  padding: 1.5rem;
   box-shadow: 0 4px 6px rgba(0,0,0,0.05);
   position: relative;
   transition: all 0.3s ease;
+
+  /* Parched Border Effect - Wobbly/Irregular Edges */
+  border-image-source: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M5,5 Q10,2 15,6 T25,4 T35,7 T45,3 T55,8 T65,4 T75,7 T85,3 T95,5 L97,15 Q99,25 96,35 T98,45 T95,55 T99,65 T96,75 T98,85 T95,95 L85,97 Q75,99 65,96 T55,98 T45,95 T35,99 T25,96 T15,98 T5,95 L3,85 Q1,75 4,65 T2,55 T5,45 T1,35 T4,25 T2,15 Z' fill='none' stroke='%238B0000' stroke-width='2'/%3E%3C/svg%3E");
+  border-image-slice: 10;
+  border-image-repeat: stretch;
+  border-width: 12px;
 }
 
 .artifact-controls {
@@ -23,6 +29,7 @@
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  position: relative;
 }
 
 .artifact-button:hover {
@@ -30,7 +37,39 @@
   color: white;
 }
 
-.focus-mode .artifact-button {
-  background: white;
-  color: black;
+.artifact-button.copied::after {
+  content: ' ✓';
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+}
+
+/* Focus Mode Overlay */
+.focus-mode-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.95);
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.focus-mode-overlay img,
+.focus-mode-overlay .artifact-placeholder {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+  box-shadow: 0 0 30px rgba(255,255,255,0.1);
+}
+
+.focus-mode-overlay .artifact-controls {
+  margin-top: 2rem;
 }
