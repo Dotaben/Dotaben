@@ -12,36 +12,31 @@ document.addEventListener('DOMContentLoaded', () => {
     controls.forEach(button => {
       button.addEventListener('click', () => {
         const action = button.getAttribute('aria-label');
+
         if (action === 'Toggle Focus Mode') {
-          viewer.classList.toggle('focus-mode');
-          if (viewer.classList.contains('focus-mode')) {
-             viewer.style.position = 'fixed';
-             viewer.style.top = '0';
-             viewer.style.left = '0';
-             viewer.style.width = '100vw';
-             viewer.style.height = '100vh';
-             viewer.style.zIndex = '1000';
-             viewer.style.backgroundColor = 'rgba(0,0,0,0.9)';
-             viewer.style.display = 'flex';
-             viewer.style.flexDirection = 'column';
-             viewer.style.alignItems = 'center';
-             viewer.style.justifyContent = 'center';
-             if (artifactElement) {
-                artifactElement.style.maxHeight = '90vh';
-                artifactElement.style.maxWidth = '90vw';
-             }
-          } else {
-             viewer.style = '';
-             if (artifactElement) {
-                artifactElement.style = '';
-             }
-          }
+          viewer.classList.toggle('focus-mode-overlay');
+          // Provide visual feedback
+          const originalHTML = button.innerHTML;
+          button.innerHTML = '✓';
+          setTimeout(() => { button.innerHTML = originalHTML; }, 2000);
+
         } else if (action === 'Translate manuscript') {
-          alert('Translation feature coming soon: Connecting to Scriptorium API...');
+          // Toggle interlinear layout globally or locally?
+          // Guidelines say: 'Translate manuscript' button toggles the '.side-by-side' class on all '.interlinear-row' elements
+          const rows = document.querySelectorAll('.interlinear-row');
+          rows.forEach(row => row.classList.toggle('side-by-side'));
+
+          const originalHTML = button.innerHTML;
+          button.innerHTML = '✓';
+          setTimeout(() => { button.innerHTML = originalHTML; }, 2000);
+
         } else if (action === 'Cite this artifact') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
-          navigator.clipboard.writeText(citation);
-          alert('Citation copied to clipboard!');
+          navigator.clipboard.writeText(citation).then(() => {
+            const originalHTML = button.innerHTML;
+            button.innerHTML = '✓';
+            setTimeout(() => { button.innerHTML = originalHTML; }, 2000);
+          });
         }
       });
     });
