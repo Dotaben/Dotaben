@@ -1,15 +1,18 @@
 /* DropCap component styles */
 .drop-cap {
   float: left;
-  font-size: 4rem;
-  line-height: 0.8;
-  padding-top: 4px;
-  padding-right: 8px;
-  padding-left: 3px;
+  font-size: 4.5rem;
+  line-height: 0.7;
+  padding-top: 0.5rem;
+  padding-right: 0.5rem;
+  padding-left: 0.1rem;
   color: var(--accent-primary);
   font-family: var(--font-serif-en);
+  font-weight: bold;
 }
 
 [lang="am"] .drop-cap {
   font-family: var(--font-serif-am);
+  line-height: 0.8;
+  font-size: 5rem;
 }
