@@ -5,7 +5,8 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-en: 'EB Garamond', 'Lora', 'Charter', 'Georgia', serif;
+  --font-serif-body: 'Lora', 'Charter', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -20,7 +21,7 @@
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-serif-en);
+  font-family: var(--font-serif-body);
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
@@ -34,7 +35,7 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
+  font-family: var(--font-serif-am) !important;
   line-height: 1.6;
 }
 
@@ -44,6 +45,128 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section Styles */
+.subtitle {
+  font-style: italic;
+  color: var(--color-inked-charcoal);
+  opacity: 0.8;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  color: var(--color-inked-charcoal);
+  opacity: 0.7;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* Article Metadata */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.metadata-item strong {
+  color: var(--color-oxblood);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+/* Focus Mode */
+body.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+}
+
+body.focus-mode-active nav,
+body.focus-mode-active footer,
+body.focus-mode-active .sidenote {
+  display: none;
+}
+
+.focus-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-oxblood);
+  color: var(--color-parchment);
+  border: none;
+  cursor: pointer;
+  z-index: 3000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.focus-mode-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Citation Tool Styles */
+#copy-citation-btn {
+  background: transparent;
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  font-size: 0.8rem;
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+
+#copy-citation-btn:hover {
+  background: var(--color-oxblood);
+  color: white;
+}
+
+/* Interlinear Row Styles */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.5rem;
+  gap: 0.5rem;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }
