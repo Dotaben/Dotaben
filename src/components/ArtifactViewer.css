@@ -1,11 +1,36 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
   background: white;
-  padding: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
   position: relative;
   transition: all 0.3s ease;
+
+  /* Parched Border Effect */
+  border: 15px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0,0 L100,0 L100,100 L0,100 Z M5,5 L95,5 L95,95 L5,95 Z' fill='%238B0000' opacity='0.1'/%3E%3Cpath d='M2,2 Q5,0 8,2 T14,2 T20,2 T26,2 T32,2 T38,2 T44,2 T50,2 T56,2 T62,2 T68,2 T74,2 T80,2 T86,2 T92,2 T98,2' fill='none' stroke='%238B0000' stroke-width='1'/%3E%3C/svg%3E") 15 stretch;
+}
+
+.focus-mode-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 3000 !important;
+  background: rgba(0,0,0,0.95) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.focus-mode-overlay .artifact-placeholder,
+.focus-mode-overlay img {
+  max-height: 80vh !important;
+  max-width: 90vw !important;
 }
 
 .artifact-controls {

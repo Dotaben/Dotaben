@@ -17,5 +17,7 @@
     float: right;
     width: 40%;
     margin: 1rem 0 1rem 1rem;
+    background: rgba(139, 0, 0, 0.05);
+    box-sizing: border-box;
   }
 }

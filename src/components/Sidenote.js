@@ -1,7 +1,19 @@
 /**
- * Sidenote and DropCap scripts (if needed)
- * Most styling is handled via CSS, but we can add dynamic positioning for sidenotes if needed.
+ * Sidenote Component
+ * Ensures accessibility and focusability for marginalia.
  */
 document.addEventListener('DOMContentLoaded', () => {
-    // Sidenote alignment logic could go here if mobile responsiveness requires it
+    const sidenotes = document.querySelectorAll('.sidenote');
+    sidenotes.forEach(note => {
+        note.setAttribute('tabindex', '0');
+        // Ensure visibility on focus if needed
+        note.addEventListener('focus', () => {
+            note.style.borderColor = 'var(--color-oxblood)';
+            note.style.backgroundColor = 'rgba(139, 0, 0, 0.05)';
+        });
+        note.addEventListener('blur', () => {
+            note.style.borderColor = '';
+            note.style.backgroundColor = '';
+        });
+    });
 });

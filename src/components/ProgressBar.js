@@ -7,11 +7,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!progressBarFill) return;
 
   const updateProgressBar = () => {
-    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+    const winScroll = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    if (height <= 0) {
+      progressBarFill.style.width = "0%";
+      return;
+    }
     const scrolled = (winScroll / height) * 100;
-    progressBarFill.style.width = scrolled + "%";
+    progressBarFill.style.width = Math.min(100, Math.max(0, scrolled)) + "%";
   };
 
-  window.onscroll = updateProgressBar;
+  window.addEventListener('scroll', updateProgressBar);
 });
