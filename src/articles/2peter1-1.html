@@ -23,11 +23,23 @@
         </nav>
 
         <article class="scriptorium-article">
-            <header>
+            <header class="article-header">
                 <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="subtitle">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="date-small-caps">OCTOBER 2023</p>
+
+                <div class="article-metadata">
+                    <p><strong>Estimated Reading Time:</strong> 12 minutes</p>
+                    <p><strong>Scriptural References:</strong> 2 Peter 1:1, Titus 2:13, John 1:1, John 20:28</p>
+                    <button id="copy-citation-btn"
+                            data-mla="Doe, John. 'The Deity of Christ in 2 Peter 1:1.' Digital Scriptorium, 2023."
+                            data-chicago="Doe, John. 2023. 'The Deity of Christ in 2 Peter 1:1.' Digital Scriptorium.">
+                        Copy Citation
+                    </button>
+                </div>
             </header>
 
+            <div class="the-defense">
             <section>
                 <h2 lang="am">መግቢያ</h2>
                 <p lang="am">
@@ -66,6 +78,18 @@
                     </span>
                     የኮይኔ ግሪክ ሰዋስው መመሪያ ሲሆን እንዲህ ይላል፦ ሁለት ነጠላ መጠሪያ ስሞች (titles) በአንድ የሙያ ዘርፍ (case) ሆነው “ካይ” (እና) በሚል ቃል ሲገናኙ፣ እንዲሁም መስተአምሩ (article) ከመጀመሪያው ስም በፊት ብቻ ሲመጣ፣ ሁለቱም ስሞች የሚያመለክቱት አንድን ግለሰብ ብቻ ነው።
                 </p>
+
+                <div class="interlinear-row" style="margin: 1.5rem 0;">
+                    <div class="interlinear-segment">
+                        <h4 lang="am" style="margin: 0;">የግሪክ ጽሑፍ</h4>
+                        <p style="font-size: 1.1rem; margin: 0.5rem 0;">τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</p>
+                    </div>
+                    <div class="interlinear-segment">
+                        <h4 lang="am" style="margin: 0;">የአማርኛ ትርጉም</h4>
+                        <p lang="am" style="margin: 0.5rem 0;">በአምላካችንና በመድኃኒታችን በኢየሱስ ክርስቶስ</p>
+                    </div>
+                </div>
+
                 <div class="artifact-viewer" data-citation="Sharp, G. (1798) - Page 1 reference">
                     <div class="artifact-placeholder" style="background: #e0ddd5; height: 100px; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc;">
                         [Manuscript Fragment Placeholder]
@@ -102,6 +126,7 @@
                 <p lang="am">የሰዋስው፣ የአውድ፣ የታሪክ እና የሥነ-መለኮት ማስረጃዎች 2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ እንደሚጠራው በጽኑ ያረጋግጣሉ።</p>
                 <p lang="am" style="font-weight: bold; font-size: 1.1rem; color: var(--color-oxblood);">ኢየሱስ ክርስቶስ “አምላካችንም” “መድኃኒታችንም” ነው በሚል ነው።</p>
             </section>
+            </div>
         </article>
 
         <footer style="margin-top: 4rem; text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1rem;">
@@ -112,5 +137,7 @@
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/FocusMode.js"></script>
+    <script src="../components/CiteTool.js"></script>
 </body>
 </html>

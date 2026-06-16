@@ -34,8 +34,8 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
@@ -44,6 +44,97 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Focus Mode Styles */
+.focus-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 2001;
+  background: var(--color-parchment);
+  border: 2px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.focus-mode-toggle:hover {
+  transform: scale(1.1);
+  background: var(--color-oxblood);
+  color: white;
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.focus-mode-active .the-defense {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+/* Hero & Metadata Styles */
+.article-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.subtitle {
+  font-style: italic;
+  color: var(--color-inked-charcoal);
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  margin-top: 0.5rem;
+  color: var(--color-inked-charcoal);
+}
+
+.article-metadata {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  padding: 1rem 0;
+  display: inline-block;
+  width: 100%;
+}
+
+#copy-citation-btn {
+  margin-top: 1rem;
+  background: var(--color-parchment);
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  transition: all 0.2s;
+}
+
+#copy-citation-btn:hover {
+  background: var(--color-oxblood);
+  color: white;
 }
