@@ -1,7 +1,7 @@
 /* DropCap component styles */
 .drop-cap {
   float: left;
-  font-size: 4rem;
+  font-size: 4.5rem;
   line-height: 0.8;
   padding-top: 4px;
   padding-right: 8px;
@@ -12,4 +12,5 @@
 
 [lang="am"] .drop-cap {
   font-family: var(--font-serif-am);
+  font-size: 5rem;
 }
