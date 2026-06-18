@@ -5,7 +5,7 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-en: 'EB Garamond', 'Lora', 'Charter', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -24,6 +24,7 @@ body {
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s ease;
 }
 
 .scriptorium-container {
@@ -34,7 +35,7 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
+  font-family: var(--font-serif-am) !important;
   line-height: 1.6;
 }
 
@@ -44,6 +45,106 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+.subtitle {
+  font-style: italic;
+  color: var(--text-primary);
+  opacity: 0.8;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* Focus Mode */
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+}
+
+.focus-mode-active .the-defense {
+  margin: 0 auto;
+}
+
+/* Interlinear Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
+}
+
+/* Article Metadata */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  font-size: 0.9rem;
+}
+
+.article-metadata ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+#copy-citation-btn {
+  background: none;
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-serif-en);
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+
+#copy-citation-btn:hover {
+  background: var(--accent-primary);
+  color: white;
+}
+
+.article-header {
+  /* Ensure header remains visible in focus mode if needed */
 }
