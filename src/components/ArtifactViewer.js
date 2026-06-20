@@ -12,37 +12,23 @@ document.addEventListener('DOMContentLoaded', () => {
     controls.forEach(button => {
       button.addEventListener('click', () => {
         const action = button.getAttribute('aria-label');
+        const originalContent = button.innerHTML;
+
         if (action === 'Toggle Focus Mode') {
-          viewer.classList.toggle('focus-mode');
-          if (viewer.classList.contains('focus-mode')) {
-             viewer.style.position = 'fixed';
-             viewer.style.top = '0';
-             viewer.style.left = '0';
-             viewer.style.width = '100vw';
-             viewer.style.height = '100vh';
-             viewer.style.zIndex = '1000';
-             viewer.style.backgroundColor = 'rgba(0,0,0,0.9)';
-             viewer.style.display = 'flex';
-             viewer.style.flexDirection = 'column';
-             viewer.style.alignItems = 'center';
-             viewer.style.justifyContent = 'center';
-             if (artifactElement) {
-                artifactElement.style.maxHeight = '90vh';
-                artifactElement.style.maxWidth = '90vw';
-             }
-          } else {
-             viewer.style = '';
-             if (artifactElement) {
-                artifactElement.style = '';
-             }
-          }
+          viewer.classList.toggle('focus-mode-overlay');
         } else if (action === 'Translate manuscript') {
-          alert('Translation feature coming soon: Connecting to Scriptorium API...');
+          const rows = document.querySelectorAll('.interlinear-row');
+          rows.forEach(row => row.classList.toggle('side-by-side'));
         } else if (action === 'Cite this artifact') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
           navigator.clipboard.writeText(citation);
-          alert('Citation copied to clipboard!');
         }
+
+        // Visual feedback
+        button.innerHTML = '✓';
+        setTimeout(() => {
+          button.innerHTML = originalContent;
+        }, 2000);
       });
     });
   });
