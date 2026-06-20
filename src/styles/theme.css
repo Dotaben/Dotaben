@@ -35,7 +35,7 @@ body {
 
 [lang="am"] {
   font-family: var(--font-serif-am);
-  line-height: 1.6;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
@@ -44,6 +44,118 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Focus Mode Styles */
+.focus-mode-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 2001;
+  background: var(--color-oxblood);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.focus-mode-toggle:hover {
+  transform: scale(1.1);
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote,
+.focus-mode-active .article-metadata {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+}
+
+.focus-mode-active .the-defense {
+  margin: 0 auto;
+}
+
+/* Hero Section Styles */
+.article-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--color-inked-charcoal);
+  opacity: 0.9;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: var(--color-oxblood);
+}
+
+.article-metadata {
+  background: rgba(139, 0, 0, 0.05);
+  padding: 1.5rem;
+  margin-bottom: 3rem;
+  border-left: 4px solid var(--color-oxblood);
+}
+
+#copy-citation-btn {
+  background: var(--color-oxblood);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  margin-top: 1rem;
+}
+
+/* Interlinear Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(139, 0, 0, 0.03);
+  border-top: 1px solid rgba(139, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }
