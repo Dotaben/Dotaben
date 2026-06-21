@@ -5,7 +5,7 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-en: 'EB Garamond', 'Lora', 'Charter', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -35,7 +35,7 @@ body {
 
 [lang="am"] {
   font-family: var(--font-serif-am);
-  line-height: 1.6;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
@@ -44,6 +44,93 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Article Hero & Metadata */
+.subtitle {
+  font-style: italic;
+  color: var(--text-primary);
+  opacity: 0.9;
+  margin-top: -0.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+}
+
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  font-size: 0.9rem;
+}
+
+#copy-citation-btn {
+  background: var(--color-parchment);
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  margin-top: 1rem;
+  transition: all 0.2s;
+}
+
+#copy-citation-btn:hover {
+  background: var(--color-oxblood);
+  color: white;
+}
+
+/* Focus Mode */
+body.focus-mode-active header:not(.article-header),
+body.focus-mode-active nav,
+body.focus-mode-active footer,
+body.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+body.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+}
+
+/* Interlinear / Bilingual Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin-top: 0;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
+}
+
+.the-defense {
+  margin-top: 2rem;
 }

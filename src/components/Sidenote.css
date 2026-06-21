@@ -9,13 +9,23 @@
   border-left: 2px solid var(--accent-primary);
   padding-left: 1rem;
   font-style: italic;
+  box-sizing: border-box;
+  transition: opacity 0.3s ease;
+}
+
+.sidenote:focus {
+  outline: 1px solid var(--color-oxblood);
+  outline-offset: 2px;
 }
 
 @media (max-width: 1200px) {
   .sidenote {
     position: static;
-    float: right;
-    width: 40%;
-    margin: 1rem 0 1rem 1rem;
+    float: none;
+    width: 100%;
+    margin: 1.5rem 0;
+    background: rgba(139, 0, 0, 0.05); /* Light oxblood background */
+    padding: 1rem;
+    border-left: 4px solid var(--accent-primary);
   }
 }
