@@ -34,8 +34,8 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
@@ -44,6 +44,101 @@ h1, h2, h3, h4 {
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section */
+.subtitle {
+  font-style: italic;
+  color: var(--color-inked-charcoal);
+  opacity: 0.8;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+/* Focus Mode */
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .sidenote,
+.focus-mode-active header:not(.article-header) {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: 65ch;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.the-defense {
+  margin-top: 2rem;
+}
+
+.article-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+/* Article Metadata */
+.article-metadata {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(139, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+  padding: 1rem 0;
+  margin: 2rem 0;
+  font-size: 0.9rem;
+}
+
+/* Interlinear / Bilingual Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
+}
+
+/* Citation Tool */
+#copy-citation-btn {
+  background-color: var(--color-parchment);
+  color: var(--color-oxblood);
+  border: 1px solid var(--color-oxblood);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+
+#copy-citation-btn:hover {
+  background-color: var(--color-oxblood);
+  color: white;
 }
