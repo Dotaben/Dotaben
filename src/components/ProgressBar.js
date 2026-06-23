@@ -9,9 +9,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateProgressBar = () => {
     const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = (winScroll / height) * 100;
+    const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
     progressBarFill.style.width = scrolled + "%";
   };
 
-  window.onscroll = updateProgressBar;
+  window.addEventListener('scroll', updateProgressBar);
+  // Initial call to set state
+  updateProgressBar();
 });
