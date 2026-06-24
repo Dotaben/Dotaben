@@ -1,7 +1,12 @@
 /**
- * Sidenote and DropCap scripts (if needed)
- * Most styling is handled via CSS, but we can add dynamic positioning for sidenotes if needed.
+ * Sidenote Vanilla JS Implementation
+ * Ensures all sidenotes are keyboard focusable for accessibility.
  */
 document.addEventListener('DOMContentLoaded', () => {
-    // Sidenote alignment logic could go here if mobile responsiveness requires it
+    const sidenotes = document.querySelectorAll('.sidenote');
+    sidenotes.forEach(note => {
+        if (!note.hasAttribute('tabindex')) {
+            note.setAttribute('tabindex', '0');
+        }
+    });
 });
