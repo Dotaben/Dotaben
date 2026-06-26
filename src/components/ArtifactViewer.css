@@ -1,11 +1,14 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
   background: white;
-  padding: 1rem;
+  padding: 1.5rem;
   box-shadow: 0 4px 6px rgba(0,0,0,0.05);
   position: relative;
   transition: all 0.3s ease;
+
+  /* Parched Border Effect - SVG for irregular edges */
+  border: 15px solid #8B0000;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cpath d='M2 2 L148 2 L148 148 L2 148 Z' fill='none' stroke='%238B0000' stroke-width='4'/%3E%3Cpath d='M2 2 Q 5 10, 2 20 T 2 40 T 5 60 T 2 80 T 2 100 T 5 120 T 2 140 T 2 148' fill='none' stroke='%238B0000' stroke-width='2'/%3E%3Cpath d='M148 2 Q 145 10, 148 20 T 148 40 T 145 60 T 148 80 T 148 100 T 145 120 T 148 140 T 148 148' fill='none' stroke='%238B0000' stroke-width='2'/%3E%3Cpath d='M2 2 Q 10 5, 20 2 T 40 2 T 60 5 T 80 2 T 100 2 T 120 5 T 140 2 T 148 2' fill='none' stroke='%238B0000' stroke-width='2'/%3E%3Cpath d='M2 148 Q 10 145, 20 148 T 40 148 T 60 145 T 80 148 T 100 148 T 120 145 T 140 148 T 148 148' fill='none' stroke='%238B0000' stroke-width='2'/%3E%3C/svg%3E") 30 stretch;
 }
 
 .artifact-controls {
@@ -23,6 +26,10 @@
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .artifact-button:hover {
@@ -30,7 +37,38 @@
   color: white;
 }
 
-.focus-mode .artifact-button {
+/* Focus Mode Overlay */
+.focus-mode-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 4000 !important;
+  background-color: rgba(0, 0, 0, 0.95) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 2rem !important;
+  box-sizing: border-box !important;
+  border: none !important;
+}
+
+.focus-mode-overlay img,
+.focus-mode-overlay .artifact-placeholder {
+  max-height: 80vh !important;
+  max-width: 90vw !important;
+  object-fit: contain;
+}
+
+.focus-mode-overlay .artifact-controls {
+  margin-top: 2rem;
+}
+
+.focus-mode-overlay .artifact-button {
   background: white;
   color: black;
+  border-color: white;
 }
