@@ -1,6 +1,7 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 15px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M10,10 L30,12 L50,10 L70,13 L90,10 L88,30 L91,50 L89,70 L90,90 L70,88 L50,91 L30,89 L10,90 L12,70 L9,50 L11,30 Z' fill='none' stroke='%238B0000' stroke-width='3'/%3E%3C/svg%3E") 30 stretch;
   background: white;
   padding: 1rem;
   box-shadow: 0 4px 6px rgba(0,0,0,0.05);
@@ -23,6 +24,8 @@
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  min-width: 3rem;
+  text-align: center;
 }
 
 .artifact-button:hover {
@@ -30,7 +33,42 @@
   color: white;
 }
 
-.focus-mode .artifact-button {
+/* Artifact Focus Mode Overlay */
+.artifact-viewer.focus-mode-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 4000;
+  background: rgba(0,0,0,0.9);
+  margin: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.artifact-viewer.focus-mode-overlay .artifact-placeholder,
+.artifact-viewer.focus-mode-overlay img {
+  max-height: 80vh;
+  max-width: 90vw;
+  object-fit: contain;
+}
+
+.artifact-viewer.focus-mode-overlay .artifact-controls {
+  position: absolute;
+  bottom: 2rem;
+  background: rgba(255,255,255,0.1);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.artifact-viewer.focus-mode-overlay .artifact-button {
   background: white;
   color: black;
+  border-color: white;
 }
