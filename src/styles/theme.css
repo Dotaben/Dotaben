@@ -45,5 +45,121 @@ h1, h2, h3, h4 {
 }
 
 h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Focus Mode */
+.focus-mode-toggle {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 3000;
+  background: var(--color-parchment);
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  padding: 0.5rem;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .progress-bar-container,
+.focus-mode-active .article-metadata,
+.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-article {
+  padding-top: 2rem;
+}
+
+/* Article Hero/Header */
+.subtitle {
+  font-style: italic;
+  color: var(--text-primary);
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  margin-top: 1rem;
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* Metadata Section */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: rgba(139, 0, 0, 0.03);
+  border-left: 4px solid var(--color-oxblood);
+  font-size: 0.95rem;
+}
+
+.metadata-item {
+  margin-bottom: 0.5rem;
+}
+
+#copy-citation-btn {
+  margin-top: 1rem;
+  background: transparent;
+  border: 1px solid var(--color-oxblood);
+  color: var(--color-oxblood);
+  padding: 0.4rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  transition: all 0.2s;
+}
+
+#copy-citation-btn:hover, #copy-citation-btn.copied {
+  background: var(--color-oxblood);
+  color: white;
+}
+
+/* Interlinear / Bilingual Layouts */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }

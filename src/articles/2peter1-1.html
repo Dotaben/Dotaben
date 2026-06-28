@@ -23,12 +23,27 @@
         </nav>
 
         <article class="scriptorium-article">
-            <header>
+            <header class="article-header">
                 <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="subtitle">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <div class="date-small-caps">OCTOBER 2023</div>
             </header>
 
-            <section>
+            <div class="article-metadata">
+                <div class="metadata-item">
+                    <strong>Estimated Reading Time:</strong> 12 minutes
+                </div>
+                <div class="metadata-item">
+                    <strong>Scriptural References:</strong> 2 Peter 1:1, Titus 2:13, Romans 9:5
+                </div>
+                <button id="copy-citation-btn"
+                        data-mla="Doe, John. 'The Deity of Christ in 2 Peter 1:1.' Digital Scriptorium, 2023."
+                        data-chicago="Doe, John. 'The Deity of Christ in 2 Peter 1:1.' Digital Scriptorium. 2023.">
+                    Copy Citation
+                </button>
+            </div>
+
+            <section class="the-defense">
                 <h2 lang="am">መግቢያ</h2>
                 <p lang="am">
                     <span class="drop-cap">ሁ</span>ለተኛው የጴጥሮስ መልእክት 1:1 ስለ ክርስቶስ አምላክነት (Deity of Christ) ከሚናገሩ የአዲስ ኪዳን ክፍሎች መካከል አንዱና እጅግ ግልጽ የሆነው ነው። ዋነኛው ጥያቄ የሚከተለው ነው፦
@@ -82,8 +97,20 @@
             <section>
                 <h2 lang="am">የታሪክ ምስክሮች (Historical Witnesses)</h2>
                 <p lang="am">ጥንታውያን የቤተክርስቲያን አባቶች ይህን ጥቅስ እንዴት ተረዱት? የግሪክ ቋንቋ ተናጋሪ የነበሩት ቀደምት ክርስቲያኖች ጥቅሱን የተረዱት ኢየሱስን “አምላክ” እንደሚያደርገው ነው።</p>
+
+                <div class="interlinear-row">
+                    <div class="interlinear-segment">
+                        <strong>Irenaeus (Against Heresies):</strong>
+                        <p>"...our Lord and God and Savior and King..."</p>
+                    </div>
+                    <div class="interlinear-segment" lang="am">
+                        <strong>ኢራኒየስ (የመናፍቃን መቃወሚያ)፦</strong>
+                        <p>"...ጌታችንና አምላካችን መድኃኒታችንና ንጉሣችን..."</p>
+                    </div>
+                </div>
+                <aside class="sidenote">Irenaeus' use of this title demonstrates the early church's acceptance of the Granville Sharp construction.</aside>
+
                 <ul lang="am">
-                    <li><strong>ኢራኒየስ (Irenaeus):</strong> በ2ኛው ክፍለ ዘመን የነበረው አባት ክርስቶስን “አምላካችንና መድኃኒታችን” ብሎ ሲጠራ የጴጥሮስን ቋንቋ ይጠቀም ነበር።</li>
                     <li><strong>የሲሪሊክ ትርጉሞች:</strong> ጥንታውያን የሶርያ ትርጉሞች (Peshitta) ጥቅሱን ሲተረጉሙ አንድ አካልን በሚያመለክት መልኩ ነው።</li>
                 </ul>
             </section>
@@ -110,7 +137,10 @@
     </div>
 
     <script src="../components/ProgressBar.js"></script>
+    <script src="../components/Sidenote.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/FocusMode.js"></script>
+    <script src="../components/CiteTool.js"></script>
 </body>
 </html>
