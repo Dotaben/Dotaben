@@ -1,17 +1,21 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
   background: white;
-  padding: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  padding: 2rem;
   position: relative;
   transition: all 0.3s ease;
+
+  /* "Parched" border effect using SVG */
+  border: 15px solid transparent;
+  border-image-source: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 5L15 4L25 6L35 5L45 7L55 5L65 6L75 5L85 7L95 5L96 15L94 25L95 35L93 45L95 55L94 65L96 75L95 85L96 95L86 94L76 96L66 95L56 97L46 95L36 96L26 94L16 95L5 94L4 84L6 74L5 64L7 54L5 44L6 34L4 24L5 14L5 5Z' stroke='%238B0000' stroke-width='2'/%3E%3C/svg%3E");
+  border-image-slice: 20;
+  border-image-repeat: stretch;
 }
 
 .artifact-controls {
   display: flex;
   gap: 1rem;
-  margin-top: 1rem;
+  margin-top: 1.5rem;
   justify-content: center;
 }
 
@@ -23,6 +27,9 @@
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .artifact-button:hover {
@@ -30,7 +37,35 @@
   color: white;
 }
 
-.focus-mode .artifact-button {
+/* Artifact Focus Overlay */
+.focus-mode-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 4000;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.focus-mode-overlay .artifact-placeholder,
+.focus-mode-overlay img {
+  max-height: 80vh;
+  max-width: 90vw;
+  object-fit: contain;
+}
+
+.focus-mode-overlay .artifact-controls {
+  margin-top: 2rem;
+}
+
+.focus-mode-overlay .artifact-button {
   background: white;
   color: black;
+  border-color: white;
 }
