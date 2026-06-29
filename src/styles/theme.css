@@ -5,7 +5,7 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-en: 'EB Garamond', 'Lora', 'Charter', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -24,6 +24,7 @@ body {
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s ease;
 }
 
 .scriptorium-container {
@@ -34,16 +35,84 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif-en);
+  font-family: 'EB Garamond', serif;
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+.subtitle {
+  font-style: italic;
+  color: var(--color-inked-charcoal);
+  opacity: 0.9;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+}
+
+.article-metadata {
+  font-size: 0.9rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-left: 3px solid var(--color-oxblood);
+  background: rgba(139, 0, 0, 0.05);
+}
+
+/* Focus Mode */
+.focus-mode-active {
+  background-color: var(--color-parchment);
+}
+
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .progress-bar-container,
+.focus-mode-active .article-metadata,
+.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+/* Interlinear / Bilingual Layout */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }
