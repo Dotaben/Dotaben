@@ -13,35 +13,33 @@ document.addEventListener('DOMContentLoaded', () => {
       button.addEventListener('click', () => {
         const action = button.getAttribute('aria-label');
         if (action === 'Toggle Focus Mode') {
-          viewer.classList.toggle('focus-mode');
-          if (viewer.classList.contains('focus-mode')) {
-             viewer.style.position = 'fixed';
-             viewer.style.top = '0';
-             viewer.style.left = '0';
-             viewer.style.width = '100vw';
-             viewer.style.height = '100vh';
-             viewer.style.zIndex = '1000';
-             viewer.style.backgroundColor = 'rgba(0,0,0,0.9)';
-             viewer.style.display = 'flex';
-             viewer.style.flexDirection = 'column';
-             viewer.style.alignItems = 'center';
-             viewer.style.justifyContent = 'center';
-             if (artifactElement) {
-                artifactElement.style.maxHeight = '90vh';
-                artifactElement.style.maxWidth = '90vw';
-             }
+          viewer.classList.toggle('focus-mode-overlay');
+          if (viewer.classList.contains('focus-mode-overlay')) {
+             // Visual feedback on button
+             button.innerText = '✕';
           } else {
-             viewer.style = '';
-             if (artifactElement) {
-                artifactElement.style = '';
-             }
+             button.innerText = '🔍';
           }
         } else if (action === 'Translate manuscript') {
-          alert('Translation feature coming soon: Connecting to Scriptorium API...');
+          // Toggle interlinear side-by-side mode on all interlinear rows
+          const rows = document.querySelectorAll('.interlinear-row');
+          rows.forEach(row => row.classList.toggle('side-by-side'));
+
+          // Visual feedback
+          const originalText = button.innerText;
+          button.innerText = '✓';
+          setTimeout(() => {
+            button.innerText = originalText;
+          }, 2000);
         } else if (action === 'Cite this artifact') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
-          navigator.clipboard.writeText(citation);
-          alert('Citation copied to clipboard!');
+          navigator.clipboard.writeText(citation).then(() => {
+             const originalText = button.innerText;
+             button.innerText = '✓';
+             setTimeout(() => {
+               button.innerText = originalText;
+             }, 2000);
+          });
         }
       });
     });
