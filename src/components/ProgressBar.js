@@ -1,17 +1,27 @@
 /**
- * ProgressBar Vanilla JS Implementation
- * Tracks scroll progress and updates the progress bar fill.
+ * ProgressBar.js
+ * Tracks scroll progress and updates the 'Scribe' red ink line.
  */
 document.addEventListener('DOMContentLoaded', () => {
-  const progressBarFill = document.querySelector('.progress-bar-fill');
-  if (!progressBarFill) return;
+    const progressBarFill = document.querySelector('.progress-bar-fill');
 
-  const updateProgressBar = () => {
-    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = (winScroll / height) * 100;
-    progressBarFill.style.width = scrolled + "%";
-  };
+    if (!progressBarFill) {
+        console.warn('Progress bar element not found.');
+        return;
+    }
 
-  window.onscroll = updateProgressBar;
+    const updateProgressBar = () => {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+        if (scrollHeight > 0) {
+            const progress = (scrollTop / scrollHeight) * 100;
+            progressBarFill.style.width = `${progress}%`;
+        }
+    };
+
+    window.addEventListener('scroll', updateProgressBar, { passive: true });
+
+    // Initial call to set state
+    updateProgressBar();
 });

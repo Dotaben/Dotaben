@@ -1,29 +1,31 @@
 :root {
   /* The Palette */
-  --color-parchment: #F9F7F2;
-  --color-inked-charcoal: #2D2D2D;
-  --color-oxblood: #8B0000;
+  --bg-paper: #F9F7F2;
+  --text-ink: #2D2D2D;
+  --accent-rubric: #8B0000;
+
+  /* Semantic Aliases */
+  --bg-primary: var(--bg-paper);
+  --text-primary: var(--text-ink);
+  --accent-primary: var(--accent-rubric);
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-heading: 'EB Garamond', 'Playfair Display', serif;
+  --font-serif-body: 'Lora', 'Charter', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
   --max-reading-width: 65ch;
-
-  /* Theme mapping */
-  --bg-primary: var(--color-parchment);
-  --text-primary: var(--color-inked-charcoal);
-  --accent-primary: var(--color-oxblood);
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: var(--font-serif-en);
+  font-family: var(--font-serif-body);
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .scriptorium-container {
@@ -33,17 +35,111 @@ body {
   position: relative;
 }
 
+/* Dual-Serif System and Amharic Support */
 [lang="am"] {
-  font-family: var(--font-serif-am);
+  font-family: var(--font-serif-am) !important;
   line-height: 1.6;
 }
 
-/* Ensure headings use serif */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif-en);
+  font-family: var(--font-serif-heading);
   color: var(--accent-primary);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Hero Section Styles */
+.article-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.article-header h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+/* Metadata Styles */
+.article-metadata {
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.metadata-item {
+  margin-bottom: 0.5rem;
+}
+
+/* The Defense Body */
+.the-defense {
+  position: relative;
+}
+
+/* Focus Mode Implementation */
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .progress-bar-container,
+.focus-mode-active .article-metadata,
+.focus-mode-active .back-to-scriptorium {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  max-width: var(--max-reading-width);
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+/* Interlinear Alignment Resets */
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+/* Interlinear and Bilingual Layouts */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: rgba(139, 0, 0, 0.03);
+  border-left: 3px solid var(--accent-primary);
+  transition: all 0.3s ease;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }
