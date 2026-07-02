@@ -4,6 +4,11 @@
   --color-inked-charcoal: #2D2D2D;
   --color-oxblood: #8B0000;
 
+  /* Semantic Aliases */
+  --bg-paper: var(--color-parchment);
+  --text-ink: var(--color-inked-charcoal);
+  --accent-rubric: var(--color-oxblood);
+
   /* Typography */
   --font-serif-en: 'EB Garamond', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
@@ -12,9 +17,9 @@
   --max-reading-width: 65ch;
 
   /* Theme mapping */
-  --bg-primary: var(--color-parchment);
-  --text-primary: var(--color-inked-charcoal);
-  --accent-primary: var(--color-oxblood);
+  --bg-primary: var(--bg-paper);
+  --text-primary: var(--text-ink);
+  --accent-primary: var(--accent-rubric);
 }
 
 body {
@@ -33,17 +38,97 @@ body {
   position: relative;
 }
 
+/* Hero Section */
+.subtitle {
+  font-style: italic;
+  color: var(--text-ink);
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+}
+
+/* Typography & Amharic Standards */
 [lang="am"] {
-  font-family: var(--font-serif-am);
+  font-family: var(--font-serif-am) !important;
   line-height: 1.6;
 }
 
-/* Ensure headings use serif */
 h1, h2, h3, h4 {
   font-family: var(--font-serif-en);
   color: var(--accent-primary);
 }
 
-h1[lang="am"], h2[lang="am"] {
-  font-family: var(--font-serif-am);
+h1[lang="am"], h2[lang="am"], h3[lang="am"], h4[lang="am"] {
+  font-family: var(--font-serif-am) !important;
+}
+
+/* Interlinear Layouts */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
+}
+
+/* Focus Mode */
+.focus-mode-active nav,
+.focus-mode-active footer,
+.focus-mode-active .progress-bar-container,
+.focus-mode-active .article-metadata {
+  display: none !important;
+}
+
+.focus-mode-active .scriptorium-container {
+  padding-top: 5vh;
+}
+
+/* Metadata & Citation */
+.article-metadata {
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+#copy-citation-btn {
+  background: none;
+  border: 1px solid var(--accent-rubric);
+  color: var(--accent-rubric);
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+#copy-citation-btn:hover {
+  background: var(--accent-rubric);
+  color: white;
 }

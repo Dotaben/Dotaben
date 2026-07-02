@@ -1,5 +1,5 @@
 /**
- * CiteTooltip Vanilla JS Implementation
+ * CiteTooltip.js
  * Adds copy-to-clipboard functionality to cite tooltips.
  */
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,13 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
     container.addEventListener('click', () => {
       const textToCopy = container.querySelector('.cite-tooltip-text').innerText;
       navigator.clipboard.writeText(textToCopy).then(() => {
-        // Optional: Provide visual feedback
-        const originalText = container.innerHTML;
+        // Provide visual feedback
         const feedback = document.createElement('span');
         feedback.className = 'cite-feedback';
-        feedback.innerText = ' (Copied!)';
-        feedback.style.color = 'var(--color-oxblood)';
-        feedback.style.fontSize = '0.7rem';
+        feedback.innerText = ' ✓';
+        feedback.style.color = 'var(--accent-rubric)';
+        feedback.style.fontSize = '0.8rem';
+        feedback.style.marginLeft = '5px';
 
         container.appendChild(feedback);
         setTimeout(() => {
