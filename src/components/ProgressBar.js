@@ -1,5 +1,5 @@
 /**
- * ProgressBar Vanilla JS Implementation
+ * ProgressBar.js
  * Tracks scroll progress and updates the progress bar fill.
  */
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,5 +13,5 @@ document.addEventListener('DOMContentLoaded', () => {
     progressBarFill.style.width = scrolled + "%";
   };
 
-  window.onscroll = updateProgressBar;
+  window.addEventListener('scroll', updateProgressBar);
 });
