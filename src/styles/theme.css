@@ -5,7 +5,7 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-en: 'EB Garamond', 'Lora', 'Charter', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -34,8 +34,8 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
@@ -46,4 +46,48 @@ h1, h2, h3, h4 {
 
 h1[lang="am"], h2[lang="am"] {
   font-family: var(--font-serif-am);
+}
+
+.subtitle {
+  font-style: italic;
+  color: var(--text-primary);
+  opacity: 0.8;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+}
+
+/* Interlinear alignment */
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.2);
+  font-size: 0.9rem;
+}
+
+#copy-citation-btn {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  margin-top: 1rem;
+  transition: opacity 0.2s;
+}
+
+#copy-citation-btn:hover {
+  opacity: 0.9;
 }
