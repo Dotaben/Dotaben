@@ -1,20 +1,20 @@
 :root {
   /* The Palette */
-  --color-parchment: #F9F7F2;
-  --color-inked-charcoal: #2D2D2D;
-  --color-oxblood: #8B0000;
+  --bg-paper: #F9F7F2;
+  --text-ink: #2D2D2D;
+  --accent-rubric: #8B0000;
+
+  /* Theme mapping */
+  --bg-primary: var(--bg-paper);
+  --text-primary: var(--text-ink);
+  --accent-primary: var(--accent-rubric);
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-en: 'EB Garamond', 'Lora', 'Charter', 'Georgia', serif;
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
   --max-reading-width: 65ch;
-
-  /* Theme mapping */
-  --bg-primary: var(--color-parchment);
-  --text-primary: var(--color-inked-charcoal);
-  --accent-primary: var(--color-oxblood);
 }
 
 body {
@@ -24,6 +24,7 @@ body {
   line-height: var(--line-height-standard);
   margin: 0;
   padding: 0;
+  transition: background-color 0.3s ease;
 }
 
 .scriptorium-container {
@@ -34,16 +35,81 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
-/* Ensure headings use serif */
+/* Headings */
 h1, h2, h3, h4 {
   font-family: var(--font-serif-en);
   color: var(--accent-primary);
+  margin: 1.5rem 0 1rem;
 }
 
-h1[lang="am"], h2[lang="am"] {
+h1[lang="am"], h2[lang="am"], h3[lang="am"] {
   font-family: var(--font-serif-am);
+}
+
+/* Hero Section */
+.subtitle {
+  font-style: italic;
+  opacity: 0.9;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.date-small-caps {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.1em;
+}
+
+/* Metadata & Citation */
+.article-metadata {
+  margin: 2rem 0;
+  padding: 1rem;
+  border-top: 1px solid rgba(139, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(139, 0, 0, 0.1);
+  font-size: 0.9rem;
+}
+
+#copy-citation-btn {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  font-family: var(--font-serif-en);
+  margin-top: 1rem;
+  transition: opacity 0.2s;
+}
+
+#copy-citation-btn:hover {
+  opacity: 0.9;
+}
+
+/* Interlinear alignment */
+.interlinear-segment h1,
+.interlinear-segment h2,
+.interlinear-segment h3,
+.interlinear-segment h4,
+.interlinear-segment p {
+  margin: 0;
+}
+
+/* Focus Mode */
+body.focus-mode-active nav,
+body.focus-mode-active footer,
+body.focus-mode-active .progress-bar-container,
+body.focus-mode-active .article-metadata,
+body.focus-mode-active .sidenote {
+  display: none !important;
+}
+
+body.focus-mode-active .scriptorium-container {
+  padding-top: 5vh;
+}
+
+.article-header {
+  display: block !important;
 }
