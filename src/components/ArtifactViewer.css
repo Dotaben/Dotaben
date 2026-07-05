@@ -1,11 +1,11 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
   background: white;
   padding: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
   position: relative;
   transition: all 0.3s ease;
+  border: 10px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M5 5 L95 5 L95 95 L5 95 Z' fill='none' stroke='%238B0000' stroke-width='2' stroke-dasharray='5 2'/%3E%3Cpath d='M0 0 L100 0 L100 100 L0 100 Z' fill='none' stroke='%238B0000' stroke-width='1'/%3E%3Cpath d='M2 2 Q 50 0 98 2 Q 100 50 98 98 Q 50 100 2 98 Q 0 50 2 2' fill='none' stroke='%238B0000' stroke-width='3'/%3E%3C/svg%3E") 30 stretch;
 }
 
 .artifact-controls {
@@ -16,21 +16,70 @@
 }
 
 .artifact-button {
-  background: var(--color-parchment);
-  border: 1px solid var(--color-oxblood);
-  color: var(--color-oxblood);
+  background: var(--bg-paper);
+  border: 1px solid var(--accent-rubric);
+  color: var(--accent-rubric);
   padding: 0.5rem 1rem;
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  min-width: 40px;
 }
 
 .artifact-button:hover {
-  background: var(--color-oxblood);
+  background: var(--accent-rubric);
   color: white;
 }
 
-.focus-mode .artifact-button {
-  background: white;
-  color: black;
+/* Focus Mode Overlay */
+.artifact-viewer.focus-mode-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 4000;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  margin: 0;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.artifact-viewer.focus-mode-overlay .artifact-placeholder,
+.artifact-viewer.focus-mode-overlay img {
+  max-height: 80vh;
+  max-width: 90vw;
+  object-fit: contain;
+}
+
+.artifact-viewer.focus-mode-overlay .artifact-controls {
+  margin-top: 2rem;
+}
+
+/* Interlinear Rows Styles */
+.interlinear-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.interlinear-row.side-by-side {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.interlinear-segment {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .interlinear-row.side-by-side {
+    flex-direction: column;
+  }
 }
