@@ -13,5 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     progressBarFill.style.width = scrolled + "%";
   };
 
-  window.onscroll = updateProgressBar;
+  window.addEventListener('scroll', updateProgressBar);
+  // Initialize on load
+  updateProgressBar();
 });
