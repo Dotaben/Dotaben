@@ -1,28 +1,30 @@
+/* CiteTooltip component styles */
 .cite-tooltip-container {
   position: relative;
-  display: inline-block;
-  border-bottom: 1px dotted var(--color-oxblood);
-  cursor: help;
-  color: var(--color-oxblood);
+  display: inline;
+  cursor: pointer;
+  border-bottom: 1px dotted var(--accent-primary);
 }
 
 .cite-tooltip-text {
   visibility: hidden;
   width: 250px;
-  background-color: var(--color-inked-charcoal);
+  background-color: var(--text-primary);
   color: #fff;
   text-align: center;
   border-radius: 4px;
-  padding: 0.5rem;
+  padding: 8px;
   position: absolute;
-  z-index: 10;
+  z-index: 1005;
   bottom: 125%;
   left: 50%;
   margin-left: -125px;
   opacity: 0;
   transition: opacity 0.3s;
   font-size: 0.8rem;
-  font-family: var(--font-serif-en);
+  font-style: normal;
+  font-weight: normal;
+  pointer-events: none;
 }
 
 .cite-tooltip-container:hover .cite-tooltip-text {
@@ -31,14 +33,5 @@
 }
 
 .cite-feedback {
-  position: absolute;
-  top: -20px;
-  left: 0;
-  white-space: nowrap;
-  animation: fadeOut 2s forwards;
-}
-
-@keyframes fadeOut {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  font-weight: bold;
 }
