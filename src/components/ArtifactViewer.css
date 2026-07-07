@@ -1,11 +1,14 @@
 .artifact-viewer {
   margin: 2rem 0;
-  border: 1px solid rgba(0,0,0,0.1);
   background: white;
-  padding: 1rem;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
   position: relative;
   transition: all 0.3s ease;
+
+  /* Parched Border Effect */
+  border: 15px solid transparent;
+  border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0 0 L100 0 L100 100 L0 100 Z' fill='none' stroke='%238B0000' stroke-width='2' stroke-dasharray='10 5'/%3E%3Cpath d='M5 5 Q 20 2, 35 5 T 65 5 T 95 5 Q 98 20, 95 35 T 95 65 T 95 95 Q 80 98, 65 95 T 35 95 T 5 95 Q 2 80, 5 65 T 5 35 T 5 5' fill='none' stroke='%238B0000' stroke-width='1'/%3E%3C/svg%3E") 15 stretch;
 }
 
 .artifact-controls {
@@ -16,21 +19,41 @@
 }
 
 .artifact-button {
-  background: var(--color-parchment);
-  border: 1px solid var(--color-oxblood);
-  color: var(--color-oxblood);
+  background: var(--bg-paper);
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
   padding: 0.5rem 1rem;
   cursor: pointer;
   font-family: var(--font-serif-en);
   transition: all 0.2s;
+  min-width: 40px;
 }
 
 .artifact-button:hover {
-  background: var(--color-oxblood);
+  background: var(--accent-primary);
   color: white;
 }
 
-.focus-mode .artifact-button {
-  background: white;
-  color: black;
+/* Local Focus Mode Overlay */
+.artifact-viewer.focus-mode-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 4000;
+  background-color: var(--bg-paper);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.artifact-viewer.focus-mode-overlay .artifact-placeholder,
+.artifact-viewer.focus-mode-overlay img {
+  max-height: 80vh;
+  max-width: 90vw;
+  object-fit: contain;
 }

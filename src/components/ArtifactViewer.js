@@ -8,40 +8,29 @@ document.addEventListener('DOMContentLoaded', () => {
   viewers.forEach(viewer => {
     const controls = viewer.querySelectorAll('.artifact-button');
     const artifactElement = viewer.querySelector('img') || viewer.querySelector('.artifact-placeholder') || viewer.firstElementChild;
+    let feedbackTimeout;
 
     controls.forEach(button => {
       button.addEventListener('click', () => {
         const action = button.getAttribute('aria-label');
+
+        // Provide visual feedback (✓)
+        const originalText = button.innerHTML;
+        if (feedbackTimeout) clearTimeout(feedbackTimeout);
+        button.innerHTML = '✓';
+        feedbackTimeout = setTimeout(() => {
+          button.innerHTML = originalText;
+        }, 2000);
+
         if (action === 'Toggle Focus Mode') {
-          viewer.classList.toggle('focus-mode');
-          if (viewer.classList.contains('focus-mode')) {
-             viewer.style.position = 'fixed';
-             viewer.style.top = '0';
-             viewer.style.left = '0';
-             viewer.style.width = '100vw';
-             viewer.style.height = '100vh';
-             viewer.style.zIndex = '1000';
-             viewer.style.backgroundColor = 'rgba(0,0,0,0.9)';
-             viewer.style.display = 'flex';
-             viewer.style.flexDirection = 'column';
-             viewer.style.alignItems = 'center';
-             viewer.style.justifyContent = 'center';
-             if (artifactElement) {
-                artifactElement.style.maxHeight = '90vh';
-                artifactElement.style.maxWidth = '90vw';
-             }
-          } else {
-             viewer.style = '';
-             if (artifactElement) {
-                artifactElement.style = '';
-             }
-          }
+          viewer.classList.toggle('focus-mode-overlay');
         } else if (action === 'Translate manuscript') {
-          alert('Translation feature coming soon: Connecting to Scriptorium API...');
+          // Toggle side-by-side layout for interlinear segments
+          const interlinearRows = document.querySelectorAll('.interlinear-row');
+          interlinearRows.forEach(row => row.classList.toggle('side-by-side'));
         } else if (action === 'Cite this artifact') {
           const citation = viewer.dataset.citation || 'Artifact from Digital Scriptorium';
           navigator.clipboard.writeText(citation);
-          alert('Citation copied to clipboard!');
         }
       });
     });
