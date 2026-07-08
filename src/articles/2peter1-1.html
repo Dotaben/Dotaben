@@ -10,7 +10,8 @@
     <link rel="stylesheet" href="../components/CiteTooltip.css">
     <link rel="stylesheet" href="../components/ProgressBar.css">
     <link rel="stylesheet" href="../components/ArtifactViewer.css">
-    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../components/FocusMode.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="progress-bar-container">
@@ -23,16 +24,24 @@
         </nav>
 
         <article class="scriptorium-article">
-            <header>
+            <header class="article-header">
                 <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
                 <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <p class="date" style="font-variant: all-small-caps; font-size: 0.9rem; margin-top: 0.5rem;">October 2023</p>
             </header>
 
+            <section class="article-metadata" style="background: rgba(139, 0, 0, 0.03); padding: 1rem; border-radius: 4px; margin-bottom: 2rem; font-size: 0.9rem;">
+                <p><strong>Estimated Reading Time:</strong> 12 minutes</p>
+                <p><strong>Scriptural References:</strong> 2 Peter 1:1, Titus 2:13, John 1:1, John 20:28</p>
+            </section>
+
+            <div class="the-defense">
             <section>
                 <h2 lang="am">መግቢያ</h2>
                 <p lang="am">
                     <span class="drop-cap">ሁ</span>ለተኛው የጴጥሮስ መልእክት 1:1 ስለ ክርስቶስ አምላክነት (Deity of Christ) ከሚናገሩ የአዲስ ኪዳን ክፍሎች መካከል አንዱና እጅግ ግልጽ የሆነው ነው። ዋነኛው ጥያቄ የሚከተለው ነው፦
                 </p>
+                <aside class="sidenote">The Epistle is traditionally attributed to the Apostle Peter, likely written from Rome during the mid-60s AD.</aside>
                 <p lang="am">2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ ይጠራዋልን?</p>
                 <p lang="am">ጥቅሱ በብዙ ዘመናዊ ትርጉሞች ላይ እንዲህ ይነበባል፦</p>
                 <blockquote>
@@ -49,18 +58,27 @@
             <section>
                 <h2 lang="am">የግሪኩ ጽሑፍና ትርጓሜ</h2>
                 <p lang="am">ቁልፉ ሐረግ የሚከተለው ነው፦</p>
-                <p style="font-size: 1.2rem; text-align: center;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
-                <p>በፊደል ትርጉም (Transliterated)፦<br>
-                <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
-                <p lang="am">ቃል በቃል ሲተረጎም፦<br>
-                “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
+
+                <div class="interlinear-segment" style="margin: 2rem 0; padding: 1rem; border: 1px solid rgba(139, 0, 0, 0.1); background: rgba(255, 255, 255, 0.5);">
+                    <div class="interlinear-row">
+                        <p style="font-size: 1.4rem; font-weight: bold; margin: 0;">τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χρισቶῦ</p>
+                    </div>
+                    <div class="interlinear-row">
+                        <p style="font-style: italic; color: #666; margin: 0;">tou theou hēmōn kai sōtēros Iēsou Christou</p>
+                    </div>
+                    <div class="interlinear-row">
+                        <p lang="am" style="color: var(--color-oxblood); margin: 0;">“የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
+                    </div>
+                </div>
+
+                <p lang="am">ቃል በቃል ሲተረጎም፦ “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
                 <aside class="sidenote">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
             </section>
 
             <section>
                 <h2 lang="am">የግራንቪል ሻርፕ ሕግ (Granville Sharp Rule)</h2>
                 <p lang="am">
-                    <span class="cite-tooltip-container">
+                    <span class="cite-tooltip-container" data-mla="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. 1798." data-chicago="Sharp, Granville. Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament. London: 1798.">
                         <strong>የግራንቪል ሻርፕ ሕግ:</strong>
                         <span class="cite-tooltip-text">Sharp, G. (1798). Remarks on the Uses of the Definitive Article in the Greek Text of the New Testament.</span>
                     </span>
@@ -68,12 +86,12 @@
                 </p>
                 <div class="artifact-viewer" data-citation="Sharp, G. (1798) - Page 1 reference">
                     <div class="artifact-placeholder" style="background: #e0ddd5; height: 100px; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc;">
-                        [Manuscript Fragment Placeholder]
+                        <span lang="en">[Manuscript Fragment Placeholder]</span>
                     </div>
                     <div class="artifact-controls">
-                        <button class="artifact-button" aria-label="Translate manuscript" title="Translate">文</button>
-                        <button class="artifact-button" aria-label="Toggle Focus Mode" title="Focus Mode">🔍</button>
-                        <button class="artifact-button" aria-label="Cite this artifact" title="Cite">📜</button>
+                        <button class="artifact-button" aria-label="Translate manuscript" title="Translate manuscript">文</button>
+                        <button class="artifact-button" aria-label="Toggle Focus Mode" title="Toggle Focus Mode">🔍</button>
+                        <button class="artifact-button" aria-label="Cite this artifact" title="Cite this artifact">📜</button>
                     </div>
                 </div>
                 <p lang="am">ይህ ሕግ ለ2 ጴጥሮስ 1:1 በቀጥታ ተፈጻሚነት አለው።</p>
@@ -81,6 +99,7 @@
 
             <section>
                 <h2 lang="am">የታሪክ ምስክሮች (Historical Witnesses)</h2>
+                <aside class="sidenote">Early translations into Ethiopic (Ge'ez) also reflect this Christological focus: 'አምላካችን ወመድኃኒታችን' (Our God and Our Savior).</aside>
                 <p lang="am">ጥንታውያን የቤተክርስቲያን አባቶች ይህን ጥቅስ እንዴት ተረዱት? የግሪክ ቋንቋ ተናጋሪ የነበሩት ቀደምት ክርስቲያኖች ጥቅሱን የተረዱት ኢየሱስን “አምላክ” እንደሚያደርገው ነው።</p>
                 <ul lang="am">
                     <li><strong>ኢራኒየስ (Irenaeus):</strong> በ2ኛው ክፍለ ዘመን የነበረው አባት ክርስቶስን “አምላካችንና መድኃኒታችን” ብሎ ሲጠራ የጴጥሮስን ቋንቋ ይጠቀም ነበር።</li>
@@ -102,6 +121,14 @@
                 <p lang="am">የሰዋስው፣ የአውድ፣ የታሪክ እና የሥነ-መለኮት ማስረጃዎች 2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ እንደሚጠራው በጽኑ ያረጋግጣሉ።</p>
                 <p lang="am" style="font-weight: bold; font-size: 1.1rem; color: var(--color-oxblood);">ኢየሱስ ክርስቶስ “አምላካችንም” “መድኃኒታችንም” ነው በሚል ነው።</p>
             </section>
+
+            <section style="text-align: center; border-top: 2px solid var(--color-oxblood); margin-top: 4rem; padding-top: 2rem;">
+                <h3 lang="en">Cite this Defense</h3>
+                <button id="copy-citation-btn" data-mla="Scriptorium, Digital. 'The Deity of Christ in 2 Peter 1:1.' Digital Scriptorium, 2023." data-chicago="Digital Scriptorium. 'The Deity of Christ in 2 Peter 1:1.' October 2023. Accessed via Scriptorium Framework.">
+                    Copy Scholarly Citation
+                </button>
+            </section>
+            </div>
         </article>
 
         <footer style="margin-top: 4rem; text-align: center; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 1rem;">
@@ -112,5 +139,7 @@
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/FocusMode.js"></script>
+    <script src="../components/CiteTool.js"></script>
 </body>
 </html>

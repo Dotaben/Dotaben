@@ -8,14 +8,18 @@ document.addEventListener('DOMContentLoaded', () => {
   citeTooltips.forEach(container => {
     container.addEventListener('click', () => {
       const textToCopy = container.querySelector('.cite-tooltip-text').innerText;
-      navigator.clipboard.writeText(textToCopy).then(() => {
-        // Optional: Provide visual feedback
-        const originalText = container.innerHTML;
+      const mla = container.dataset.mla || textToCopy;
+      const chicago = container.dataset.chicago || textToCopy;
+
+      const formattedCitation = `MLA: ${mla}\n\nChicago: ${chicago}`;
+
+      navigator.clipboard.writeText(formattedCitation).then(() => {
         const feedback = document.createElement('span');
         feedback.className = 'cite-feedback';
-        feedback.innerText = ' (Copied!)';
-        feedback.style.color = 'var(--color-oxblood)';
-        feedback.style.fontSize = '0.7rem';
+        feedback.innerText = ' ✓ Copied!';
+        feedback.style.color = '#28a745';
+        feedback.style.fontSize = '0.8rem';
+        feedback.style.marginLeft = '0.5rem';
 
         container.appendChild(feedback);
         setTimeout(() => {
