@@ -5,7 +5,9 @@
   --color-oxblood: #8B0000;
 
   /* Typography */
-  --font-serif-en: 'EB Garamond', 'Georgia', serif;
+  --font-serif-header: 'EB Garamond', 'Playfair Display', serif;
+  --font-serif-body: 'Lora', 'Charter', 'Georgia', serif;
+  --font-serif-en: var(--font-serif-body);
   --font-serif-am: 'Noto Serif Ethiopic', 'Abyssinica SIL', serif;
 
   --line-height-standard: 1.6;
@@ -34,16 +36,55 @@ body {
 }
 
 [lang="am"] {
-  font-family: var(--font-serif-am);
-  line-height: 1.6;
+  font-family: var(--font-serif-am) !important;
+  line-height: 1.6 !important;
 }
 
 /* Ensure headings use serif */
 h1, h2, h3, h4 {
-  font-family: var(--font-serif-en);
+  font-family: var(--font-serif-header);
   color: var(--accent-primary);
 }
 
 h1[lang="am"], h2[lang="am"] {
   font-family: var(--font-serif-am);
+}
+
+.interlinear-row.side-by-side {
+    display: flex;
+    gap: 2rem;
+}
+
+.interlinear-row.side-by-side > * {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .interlinear-row.side-by-side {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+#copy-citation-btn {
+    background-color: var(--color-parchment);
+    border: 1px solid var(--color-oxblood);
+    color: var(--color-oxblood);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    font-family: var(--font-serif-en);
+    font-weight: bold;
+    margin-top: 2rem;
+    transition: all 0.2s;
+}
+
+#copy-citation-btn:hover {
+    background-color: var(--color-oxblood);
+    color: white;
+}
+
+#copy-citation-btn.success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
 }
