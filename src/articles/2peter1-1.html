@@ -10,7 +10,8 @@
     <link rel="stylesheet" href="../components/CiteTooltip.css">
     <link rel="stylesheet" href="../components/ProgressBar.css">
     <link rel="stylesheet" href="../components/ArtifactViewer.css">
-    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../components/FocusMode.css">
+    <link href="https://fonts.googleapis.com/css2?family=Abyssinica+SIL&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="progress-bar-container">
@@ -23,10 +24,22 @@
         </nav>
 
         <article class="scriptorium-article">
-            <header>
-                <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል? ክርስቶስ አምላክ መሆኑን ይናገራልን?</h1>
-                <p class="subtitle" style="font-style: italic;">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+            <header class="hero">
+                <h1 lang="am">2 ጴጥሮስ 1:1 ስለ ክርስቶስ ምን ይላል?</h1>
+                <p class="subtitle">A scholarly defense of the Deity of Christ based on the Granville Sharp Rule.</p>
+                <span class="date">October 24, 2023</span>
             </header>
+
+            <div class="metadata">
+                <div>
+                    <span class="metadata-label">Estimated Reading Time</span>
+                    8 Minutes
+                </div>
+                <div>
+                    <span class="metadata-label">Scriptural References</span>
+                    2 Peter 1:1, Titus 2:13
+                </div>
+            </div>
 
             <section>
                 <h2 lang="am">መግቢያ</h2>
@@ -49,12 +62,22 @@
             <section>
                 <h2 lang="am">የግሪኩ ጽሑፍና ትርጓሜ</h2>
                 <p lang="am">ቁልፉ ሐረግ የሚከተለው ነው፦</p>
-                <p style="font-size: 1.2rem; text-align: center;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰηሶῦ Χριστοῦ</strong></p>
+
+                <div class="interlinear-row">
+                    <div class="interlinear-segment">
+                        <span class="interlinear-label">Greek (Original)</span>
+                        <p style="font-size: 1.2rem;"><strong>τοῦ θεοῦ ἡμῶν καὶ σωτῆρος Ἰησοῦ Χριστοῦ</strong></p>
+                    </div>
+                    <div class="interlinear-segment">
+                        <span class="interlinear-label">Amharic (Literal)</span>
+                        <p lang="am" style="font-size: 1.2rem;"><strong>የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ</strong></p>
+                    </div>
+                </div>
+
                 <p>በፊደል ትርጉም (Transliterated)፦<br>
                 <em>tou theou hēmōn kai sōtēros Iēsou Christou</em></p>
-                <p lang="am">ቃል በቃል ሲተረጎም፦<br>
-                “የአምላካችንና የመድኃኒታችን የኢየሱስ ክርስቶስ”</p>
-                <aside class="sidenote">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
+
+                <aside class="sidenote" tabindex="0">The presence of a single definite article (tou) governing both 'God' (theou) and 'Savior' (sōtēros) is the crux of the grammatical argument.</aside>
             </section>
 
             <section>
@@ -66,7 +89,7 @@
                     </span>
                     የኮይኔ ግሪክ ሰዋስው መመሪያ ሲሆን እንዲህ ይላል፦ ሁለት ነጠላ መጠሪያ ስሞች (titles) በአንድ የሙያ ዘርፍ (case) ሆነው “ካይ” (እና) በሚል ቃል ሲገናኙ፣ እንዲሁም መስተአምሩ (article) ከመጀመሪያው ስም በፊት ብቻ ሲመጣ፣ ሁለቱም ስሞች የሚያመለክቱት አንድን ግለሰብ ብቻ ነው።
                 </p>
-                <div class="artifact-viewer" data-citation="Sharp, G. (1798) - Page 1 reference">
+                <div class="artifact-viewer parched" data-citation="Sharp, G. (1798) - Page 1 reference">
                     <div class="artifact-placeholder" style="background: #e0ddd5; height: 100px; display: flex; align-items: center; justify-content: center; border: 1px solid #ccc;">
                         [Manuscript Fragment Placeholder]
                     </div>
@@ -101,6 +124,12 @@
                 <h2 lang="am">ማጠቃለያ</h2>
                 <p lang="am">የሰዋስው፣ የአውድ፣ የታሪክ እና የሥነ-መለኮት ማስረጃዎች 2 ጴጥሮስ 1:1 ኢየሱስ ክርስቶስን በግልጽ “አምላክ” ብሎ እንደሚጠራው በጽኑ ያረጋግጣሉ።</p>
                 <p lang="am" style="font-weight: bold; font-size: 1.1rem; color: var(--color-oxblood);">ኢየሱስ ክርስቶስ “አምላካችንም” “መድኃኒታችንም” ነው በሚል ነው።</p>
+
+                <div style="margin-top: 3rem; text-align: center;">
+                    <button id="copy-citation" class="artifact-button" style="width: auto; padding: 0.5rem 1rem; border-radius: 4px;">
+                        Copy Citation (MLA/Chicago)
+                    </button>
+                </div>
             </section>
         </article>
 
@@ -112,5 +141,15 @@
     <script src="../components/ProgressBar.js"></script>
     <script src="../components/CiteTooltip.js"></script>
     <script src="../components/ArtifactViewer.js"></script>
+    <script src="../components/FocusMode.js"></script>
+    <script>
+        document.getElementById('copy-citation').addEventListener('click', () => {
+            const mla = "Scriptorium, Digital. 'The Deity of Christ in 2 Peter 1:1.' The Digital Scriptorium, 2023.";
+            const chicago = "Digital Scriptorium. 'The Deity of Christ in 2 Peter 1:1.' The Digital Scriptorium, October 24, 2023.";
+            const citation = `MLA: ${mla}\n\nChicago: ${chicago}`;
+            navigator.clipboard.writeText(citation);
+            alert('Citations copied to clipboard!');
+        });
+    </script>
 </body>
 </html>
